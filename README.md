@@ -9,3 +9,4 @@ A collection of notes from completed tryhackme rooms
 | Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./rooms/humans‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Social‑Engineering |
 | Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./rooms/systems‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Vulnerabilities‑Misconfigurations |
 | SOC L1 Alert Triage | [Room](https://tryhackme.com/room/socl1alerttriage) | [Notes](./rooms/soc‑l1‑alert‑triage.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Alert‑Triage |
+| SOC L1 Alert Reporting | [Room](https://tryhackme.com/room/socl1alertreporting) | [Notes](./rooms/soc‑l1‑alert‑reporting.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Reporting‑Escalation |
