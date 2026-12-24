@@ -1,8 +1,11 @@
 # TryHackMe-Notes
 A collection of notes from completed tryhackme rooms
 ## Completed Rooms
-- [Windows Logging for SOC](./rooms/windows‑logging‑for‑soc.md)
-- [Junior Security Analyst Intro](./rooms/junior-security-analyst-intro.md)
-- [socroleinblueteam](./rooms/soc‑role‑in‑blue‑team.md)
-- [humansattackvectors](./rooms/humans‑as‑attack‑vectors.md)
-- [systemsattackvectors](./rooms/systems‑as‑attack‑vectors.md)
+| Room Name | Link | Notes | Completed | Date | Difficulty | Category |
+|---|---|---|---|---|---|---|
+| Windows Logging for SOC | [Room](https://tryhackme.com/room/windowsloggingforsoc) | [Notes](./rooms/windows-logging-for-soc.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC |
+| Junior Security Analyst Intro | [Room](https://tryhackme.com/room/jrsecanalystintrouxo) | [Notes](./rooms/junior‑security‑analyst‑intro.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC Career |
+| SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./rooms/soc‑role‑in‑blue‑team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
+| Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./rooms/humans‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Social‑Engineering |
+| Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./rooms/systems‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Vulnerabilities‑Misconfigurations |
+| SOC L1 Alert Triage | [Room](https://tryhackme.com/room/socl1alerttriage) | [Notes](./rooms/soc‑l1‑alert‑triage.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Alert‑Triage |
