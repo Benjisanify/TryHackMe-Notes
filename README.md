@@ -12,3 +12,4 @@ A collection of notes from completed tryhackme rooms
 | SOC L1 Alert Reporting | [Room](https://tryhackme.com/room/socl1alertreporting) | [Notes](./rooms/soc‑l1‑alert‑reporting.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Reporting‑Escalation |
 | SOC Workbooks and Lookups | [Room](https://tryhackme.com/room/socworkbookslookups) | [Notes](./rooms/soc‑workbooks‑and‑lookups.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Workbooks‑Lookups |
 | SOC Metrics and Objectives | [Room](https://tryhackme.com/room/socmetricsobjectives) | [Notes](./rooms/soc‑metrics‑and‑objectives.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Metrics‑KPIs |
+| Introduction to EDR | [Room](https://tryhackme.com/room/introductiontoedrs) | [Notes](./rooms/introduction‑to‑edr.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / EDR‑Endpoint‑Security |
