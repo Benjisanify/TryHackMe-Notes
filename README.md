@@ -22,3 +22,4 @@ A collection of notes from completed tryhackme rooms
 | Unified Kill Chain | [Room](https://tryhackme.com/room/unifiedkillchain) | [Notes](./rooms/unified‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
 | MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./rooms/mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
 | Summit | [Room](https://tryhackme.com/room/summit) | [Notes](./rooms/summit.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Pyramid‑of‑Pain‑Practical‑Purple‑Team |
+| Eviction | [Room](https://tryhackme.com/room/eviction) | [Notes](./rooms/eviction.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / MITRE‑ATT&CK‑APT‑Simulation |
