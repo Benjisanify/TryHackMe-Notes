@@ -31,3 +31,4 @@ A collection of notes from completed tryhackme rooms
 | The Greenholt Phish | [Room](https://tryhackme.com/room/phishingemails5fgjlzxc) | [Notes](./rooms/Blue_Team/the‑greenholt‑phish.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Capstone‑Challenge |
 | Snapped Phish‑ing Line | [Room](https://tryhackme.com/room/snappedphishingline) | [Notes](./rooms/Blue_Team/snapped‑phish‑ing‑line.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Incident‑Challenge |
 | Phishing Unfolding (SOC‑Sim v2) | [Scenario](https://tryhackme.com/soc‑sim/scenarios?scenario=phishing‑unfolding‑v2) | [Notes](./rooms/Blue_Team/phishing‑unfolding‑v2.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑Simulator / Breach‑Simulation |
+| Network Traffic Basics | [Room](https://tryhackme.com/room/networktrafficbasics) | [Notes](./rooms/Blue_Team/network‑traffic‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Network‑Traffic‑Analysis |
