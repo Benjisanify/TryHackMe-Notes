@@ -41,3 +41,4 @@ A collection of notes from completed tryhackme rooms
 | Data Exfiltration Detection | [Room](https://tryhackme.com/room/dataexfildetection) | [Notes](./rooms/Blue_Team/data‑exfiltration‑detection.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑Data‑Exfiltration‑Detection‑SIEM‑Log‑Analysis |
 | Man‑in‑the‑Middle Detection | [Room](https://tryhackme.com/room/mitmdetection) | [Notes](./rooms/Blue_Team/man‑in‑the‑middle‑detection.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑MITM‑Detection‑Wireshark‑PCAP‑Analysis |
 | IDS Fundamentals | [Room](https://tryhackme.com/room/idsfundamentals) | [Notes](./rooms/Blue_Team/ids‑fundamentals.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / IDS‑IPS‑Snort‑Fundamentals |
+| Snort | [Room](https://tryhackme.com/room/snort) | [Notes](./rooms/Blue_Team/snort.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Snort‑IDS‑IPS‑Lab‑Rule‑Writing |
