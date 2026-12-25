@@ -25,3 +25,4 @@ A collection of notes from completed tryhackme rooms
 | Eviction | [Room](https://tryhackme.com/room/eviction) | [Notes](./rooms/eviction.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / MITRE‑ATT&CK‑APT‑Simulation |
 | Snort Challenge - Live Attacks | [Room](https://tryhackme.com/room/snortchallenges2) | [Notes](./rooms/snort‑challenge‑live‑attacks.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / NIDS‑IPS‑Snort |
 | Phishing Analysis Fundamentals | [Room](https://tryhackme.com/room/phishingemails1tryoe) | [Notes](./rooms/phishing‑analysis‑fundamentals.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
+| Phishing Emails in Action | [Room](https://tryhackme.com/room/phishingemails2rytmuv) | [Notes](./rooms/phishing‑emails‑in‑action.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
