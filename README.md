@@ -13,3 +13,4 @@ A collection of notes from completed tryhackme rooms
 | SOC Workbooks and Lookups | [Room](https://tryhackme.com/room/socworkbookslookups) | [Notes](./rooms/soc‑workbooks‑and‑lookups.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Workbooks‑Lookups |
 | SOC Metrics and Objectives | [Room](https://tryhackme.com/room/socmetricsobjectives) | [Notes](./rooms/soc‑metrics‑and‑objectives.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Metrics‑KPIs |
 | Introduction to EDR | [Room](https://tryhackme.com/room/introductiontoedrs) | [Notes](./rooms/introduction‑to‑edr.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / EDR‑Endpoint‑Security |
+| Introduction to SIEM | [Room](https://tryhackme.com/room/introtosiem) | [Notes](./rooms/introduction‑to‑siem.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑SIEM‑Fundamentals |
