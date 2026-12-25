@@ -1,0 +1,147 @@
+# TryHackMe: Wireshark: Packet Operations
+> Room URL: https://tryhackme.com/room/wiresharkpacketoperations
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / NTA‑Wireshark‑PCAP‑Analysis / SAL1 Prep
+
+## Room Goal
+Build higher‑level Wireshark investigative skills. Move beyond single‑packet inspection to use built‑in **Statistics menus** for high‑level traffic summarization, master display‑filter logic including operators, string matching (`contains`, `matches`), set‑style `in {}` syntax, and work with a provided exercise PCAP file. Learn to find anomalies inside large, noisy capture files (“find the needle in the haystack”). Deployable VM / split‑view lab includes the `Exercise.pcapng` capture file.
+
+## Prerequisites
+- Completed **Wireshark: The Basics**
+- Understand Wireshark UI panes and basic display‑filter syntax
+- Lab VM / split‑view environment; work with `Exercise.pcapng`
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Previous room covered single‑packet dissection. This room focuses on big‑picture analysis for large PCAP files. Use Statistics tools to get traffic overviews and advanced display‑filters to isolate interesting traffic from noisy captures. Lab provides `Exercise.pcapng` for all hands‑on tasks.
+- Learning Objectives:
+  - Utilise Wireshark Statistics menu for traffic summarisation
+  - Work with Conversations, Endpoints, Protocol Hierarchy, Resolved Addresses
+  - Understand display‑filter operators and advanced filter syntax
+  - Use string‑matching (`contains`, `matches`) and set‑based `in { }` filters
+  - Apply combined multi‑condition filters to hunt for specific indicators inside large PCAP
+- Read intro; start lab VM/split‑view; mark task finished.
+
+### Task 2 — Statistics | Summary
+The Statistics menu gives high‑level aggregate overviews of capture data without manually browsing every packet. Key sub‑menu items:
+1. **Resolved Addresses**: Map IP/MAC to resolved DNS hostnames.
+2. **Conversations**: Traffic statistics between pairs of endpoints (Ethernet / IPv4 / IPv6 / TCP / UDP). Counts packets/bytes A→B and B→A.
+3. **Endpoints**: Stats for every unique endpoint IP/MAC; can resolve MAC‑addresses to hardware vendor names.
+4. **Protocol Hierarchy**: Tree‑view percentage breakdown of all protocols seen in capture.
+5. **Name Resolution**: Toggle DNS / MAC / port‑name resolution (resolution adds overhead).
+6. **GeoIP**: IP geolocation lookup (requires MaxMind geo‑database and internet access).
+
+Lab workflow:
+1. Open `Exercise.pcapng`. Navigate `Statistics` sub‑menus.
+2. Inspect Resolved Addresses to map hostnames to IPs.
+3. Open Conversations tab, review IPv4 conversation count.
+4. Open Endpoints tab; enable Name resolution; review byte‑counts per MAC‑address, GeoIP city / AS‑organisation columns.
+- Answer statistics‑based observation questions; mark task done.
+
+### Task 3 — Statistics | Protocol Details
+Specialised protocol‑focused statistics tools:
+1. **IPv4 Statistics**: Breakdown of source/destination IP addresses, packet counts.
+2. **Service Response Time**: Measure latency between request‑response pairs (DNS, HTTP etc).
+3. **DNS Statistics**: View DNS query/response timing metrics (max/min response times).
+4. **HTTP Statistics**: View HTTP request counts broken‑down by host, request‑paths.
+
+Lab workflow:
+1. Use `Statistics → IPv4 Statistics → All Addresses` to find most‑frequently‑seen destination IPv4 address (sort by count).
+2. Use `Statistics → Service Response Time → DNS` to find maximum DNS query‑response latency value.
+3. Use `Statistics → HTTP → Requests` to count requests for specific web hostnames.
+- Answer protocol‑statistics derived questions; mark task complete.
+
+### Task 4 — Packet Filtering | Principles
+Review core display‑filter fundamentals:
+> Display filters **only change view**, never modify source pcap file. Green input bar = valid syntax; red = syntax error.
+
+Comparison operators:
+- `==` equal
+- `!=` not equal
+- `>` greater‑than
+- `<` less‑than
+
+Boolean logical operators:
+- `&&` AND
+- `||` OR
+- `!` NOT (negation)
+
+Quick workflow tip: Right‑click any field in Packet Details pane → `Apply as Filter` to auto‑generate filter expression instead of typing manually.
+- Complete knowledge‑check questions for operators; mark task finished.
+
+### Task 5 — Packet Filtering | Protocol Filters
+Practical protocol‑level display‑filter examples for the exercise PCAP:
+```
+ip                     # show only IPv4 packets
+ip.ttl <= 10           # filter TTL less‑or‑equal‑to 10
+tcp.port == 4444       # match any packet using TCP port 4444
+http.request.method == "GET" && tcp.dstport == 80   # HTTP‑GET to port‑80
+dns.qry.type == 1 && dns.flags.response == 0        # DNS A‑record QUERIES only (exclude responses)
+```
+
+Lab workflow:
+1. Apply each filter against `Exercise.pcapng`.
+2. Observe displayed‑packet counter at bottom‑right of Wireshark UI.
+3. Solve challenge questions counting matching packets for each filter.
+- Answer filter‑count questions; mark task done.
+
+### Task 6 — Advanced Filtering
+Advanced display‑filter syntax extensions:
+1. **`contains`**: Case‑sensitive substring match inside a field
+    ```
+    http.server contains "IIS"
+    ```
+2. **`matches`**: Regular‑expression pattern match
+    ```
+    http.server matches "IIS.*7.5.*"
+    ```
+3. **`in { }`**: Set operator, match field against list of possible values
+    ```
+    tcp.port in {3333,4444,9999}
+    ```
+4. Combine negation `!` with other filters for exclusion logic
+    ```
+    http.server contains "IIS" && !(tcp.srcport == 80)
+    ```
+
+Lab workflow:
+1. Build advanced combined filters using `contains`, `matches`, `in {}`, negation.
+2. Count matching packets for each challenge question on exercise PCAP.
+> Note: The filter‑expression builder dialog (Analyze → Display Filter Expression) can help construct complex filters without memorising full syntax.
+- Answer advanced‑filter challenge questions; mark task complete.
+
+### Task 7 — Conclusion
+- Recap: Wireshark Statistics menus provide aggregate high‑level traffic insight (Conversations, Endpoints, Protocol Hierarchy, Resolved Addresses, Service‑Response‑Time). Advanced display‑filter capabilities: comparison operators, boolean logic, `contains`, regex `matches`, set‑operator `in {}`. Right‑click‑and‑apply‑as‑filter saves manual typing. These skills are essential for digging through large, noisy PCAP captures during security investigations.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- Wireshark Statistics menu tools are critical for getting high‑level traffic overview without reading every single packet. Conversations = endpoint‑to‑endpoint traffic pairs; Endpoints = stats per single host/IP/MAC.
+- Name resolution can map MAC addresses to hardware vendors and IPs to DNS hostnames; GeoIP adds geolocation context.
+- Core display‑filter operators: `== != > < && || !`. Right‑click packet‑detail fields to auto‑generate filter statements.
+- Advanced filter functions:
+  - `contains`: case‑sensitive substring search within field values
+  - `matches`: regular‑expression pattern matching
+  - `in {val1, val2, val3}`: match field against a set/list of values
+- Combine multiple conditions with boolean logic to precisely isolate indicators inside large/noisy PCAP files for threat‑hunting / incident‑response.
+
+## Challenges & Observations
+> - Statistics menu results are computed on‑the‑fly; if you apply a display‑filter first, Statistics will compute only for the currently‑visible subset of packets.
+> - `in {}` syntax is cleaner than chaining many `||` OR conditions for multiple port / IP values.
+> - Do not confuse DNS query (`dns.flags.response ==0`) vs DNS response (`dns.flags.response ==1`) when filtering DNS traffic.
+
+## Useful Notes
+> Wireshark Statistics & Advanced Filter Quick‑Reference
+| Item | Description |
+|---|---|
+| Statistics → Conversations | Traffic statistics between two endpoints |
+| Statistics → Endpoints | Per‑host traffic statistics; MAC‑vendor / GeoIP |
+| Statistics → Resolved Addresses | IP/MAC ↔ DNS hostname mapping |
+| `field contains "text"` | Case‑sensitive substring match |
+| `field matches "regex"` | Regular‑expression pattern match |
+| `field in {a,b,c}` | Set‑operator for multiple possible match‑values |
+| `!` | Negate / invert filter condition |
+
+## Personal Takeaways
+> In real‑world incident‑response you will often work with huge PCAP captures. You cannot look at every packet manually. Combining high‑level Statistics overviews together with precise advanced display‑filters lets analysts rapidly locate suspicious activity buried inside large noisy traces.
