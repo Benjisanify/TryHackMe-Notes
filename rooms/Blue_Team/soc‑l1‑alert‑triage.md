@@ -105,7 +105,3 @@ Use workbooks / runbooks (standardised investigation guides) if available. Key i
 - L1 triage phases: Initial ownership → technical investigation → final verdict + documentation.
 - Workbooks / runbooks give analysts repeatable playbooks for investigating common alert types.
 - Even within simulation, documentation and comments are mandatory; closing an alert without justification is incomplete work.
-
-3. Suggested commit message: `Add notes for SOC L1 Alert Triage + update README progress tracker`
-
-Share the next TryHackMe room URL when you are ready to continue building your repo documentation.
