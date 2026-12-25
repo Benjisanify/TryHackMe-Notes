@@ -44,3 +44,4 @@ A collection of notes from completed tryhackme rooms
 | Snort | [Room](https://tryhackme.com/room/snort) | [Notes](./rooms/Blue_Team/snort.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Snort‑IDS‑IPS‑Lab‑Rule‑Writing |
 | Web Security Essentials | [Room](https://tryhackme.com/room/websecurityessentials) | [Notes](./rooms/Blue_Team/web‑security‑essentials.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Web‑Security‑Fundamentals‑WAF‑CDN‑Defense‑In‑Depth |
 | Detecting Web Attacks | [Room](https://tryhackme.com/room/detectingwebattacks) | [Notes](./rooms/Blue_Team/detecting‑web‑attacks.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Web‑Attack‑Detection‑Log‑PCAP‑Analysis |
+| Detecting Web Shells | [Room](https://tryhackme.com/room/detectingwebshells) | [Notes](./rooms/Blue_Team/detecting‑web‑shells.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Web‑Shell‑Detection‑IR‑Log‑Filesystem‑Analysis |
