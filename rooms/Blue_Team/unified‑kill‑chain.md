@@ -135,7 +135,3 @@ No VM / evtx files; lab is browser‑based scenario‑matching quiz simulation.
 | Out | Achieve attacker mission | Collection, Exfiltration, Impact, Objectives, Artefacts |
 
 > Key metadata: UKC created 2017, total 18 phases, mapped to MITRE ATT&CK tactics.
-
-3. Suggested commit message: `Add notes for Unified Kill Chain + update README progress tracker`
-
-Send over your next TryHackMe room URL whenever you want to keep building your GitHub notes repository.
