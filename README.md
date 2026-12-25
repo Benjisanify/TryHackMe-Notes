@@ -33,3 +33,4 @@ A collection of notes from completed tryhackme rooms
 | Phishing Unfolding (SOC‑Sim v2) | [Scenario](https://tryhackme.com/soc‑sim/scenarios?scenario=phishing‑unfolding‑v2) | [Notes](./rooms/Blue_Team/phishing‑unfolding‑v2.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑Simulator / Breach‑Simulation |
 | Network Traffic Basics | [Room](https://tryhackme.com/room/networktrafficbasics) | [Notes](./rooms/Blue_Team/network‑traffic‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Network‑Traffic‑Analysis |
 | Wireshark: The Basics | [Room](https://tryhackme.com/room/wiresharkthebasics) | [Notes](./rooms/Blue_Team/wireshark‑the‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Wireshark‑PCAP‑Analysis |
+| Wireshark: Packet Operations | [Room](https://tryhackme.com/room/wiresharkpacketoperations) | [Notes](./rooms/Blue_Team/wireshark‑packet‑operations.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Wireshark‑PCAP‑Analysis |
