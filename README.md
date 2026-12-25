@@ -16,3 +16,4 @@ A collection of notes from completed tryhackme rooms
 | Introduction to SIEM | [Room](https://tryhackme.com/room/introtosiem) | [Notes](./rooms/introduction‑to‑siem.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑SIEM‑Fundamentals |
 | Splunk: The Basics | [Room](https://tryhackme.com/room/splunk101) | [Notes](./rooms/splunk‑the‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Splunk‑SIEM |
 | Investigating with ELK 101 | [Room](https://tryhackme.com/room/investigatingwithelk101) | [Notes](./rooms/investigating‑with‑elk‑101.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Elastic‑Kibana‑KQL |
+| Introduction to SOAR | [Room](https://tryhackme.com/room/soar) | [Notes](./rooms/introduction‑to‑soar.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑SOAR‑Automation |
