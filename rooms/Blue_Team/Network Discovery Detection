@@ -1,0 +1,151 @@
+# TryHackMe: Network Discovery Detection
+> Room URL: https://tryhackme.com/room/networkdiscoverydetection
+> Date completed: 2026‑12‑24
+> Difficulty: Medium
+> Category: Blue Team / SOC‑Network‑Discovery‑Scanning‑Detection / Zeek‑Kibana‑Log‑Analysis / SAL1 Prep
+
+## Room Goal
+Learn to detect **network discovery / scanning activity** from a SOC defender perspective. Differentiate external vs internal scanning (severity difference), horizontal vs vertical port‑scan patterns, and understand underlying scan mechanics: ping sweep, TCP‑SYN scans, UDP scans. Analyze real Zeek conn log CSV files using Linux CLI tools (`head`, `cut`) and work with Kibana (Elastic Discover view) to filter and interpret scan artifacts in lab log datasets.
+
+## Prerequisites
+- Completed **Network Security Essentials**
+- Basic Linux command‑line skills
+- Deploy lab VM; log CSV files in `/home/ubuntu/Downloads/logs`
+- Kibana access: `http://MACHINE_IP:5601` credentials `elastic` / `changeme`
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Network discovery is one of the earliest attacker actions. Adversaries perform scans to map target assets: IP addresses, live hosts, open ports, service versions and potential vulnerabilities. SOC analysts must distinguish malicious scanning from legitimate defender / crawler scanning noise.
+- Learning Objectives:
+  - Define network discovery and why attackers perform it
+  - Differentiate external‑scanning vs internal‑scanning and their respective alert severity
+  - Recognize horizontal‑scan vs vertical‑scan log patterns
+  - Understand mechanics of ping sweep, TCP‑SYN scan, UDP‑scan
+  - Use CLI and Kibana/Elastic Discover to identify scan activity in real log data
+- Start lab VM (3 min boot time), open split‑view; mark task finished.
+
+### Task 2 — Network Discovery
+Attackers perform discovery to build target attack‑surface knowledge:
+- Discover reachable IP hosts
+- Enumerate open ports and running services
+- Identify service versions to hunt for exploitable vulnerabilities
+
+> Defenders also run discovery: asset inventory, audit open ports, vulnerability scanning to reduce attack‑surface.
+
+**SOC challenge: separate malicious scanning from benign scanning**
+Mitigation strategies used by SOC teams:
+1. Allow‑list known‑good internal / trusted external scanner IPs to suppress alerts
+2. Use threat‑intelligence feeds to flag scanning originating from known‑malicious sources
+3. Generic detection rules to alert on scanning behaviour regardless of source (to catch unknown threat actors)
+
+> Key point: Both attackers AND defenders perform network discovery scanning activity. Context is required for triage.
+- Answer knowledge‑check question; mark task done.
+
+### Task 3 — External vs Internal Scanning
+1. **External Scanning**
+    - Source IP: public external address; destination: organisation public‑facing assets.
+    - MITRE ATT&CK phase: **Reconnaissance**. Attacker has **no foothold inside network**.
+    - Severity: **Low**. Attacker is still probing from outside perimeter.
+    - Response: Block source IP on firewall (note: attacker can easily change IP).
+
+2. **Internal Scanning**
+    - Source and destination are private internal RFC1918 IP addresses.
+    - MITRE ATT&CK phase: **Discovery**. Attacker **already has internal foothold**, preparing for lateral‑movement.
+    - Severity: **High**. Indicates breach has occurred. Blocking single IP is insufficient; full incident‑response investigation required.
+
+Lab workflow CLI:
+1. Navigate to log folder: `cd /home/ubuntu/Downloads/logs`
+2. Inspect CSV log files with `head -n2 filename.csv`
+3. Use `cut -d',' -fN` to extract CSV columns; identify source.ip / destination.ip fields
+4. Differentiate logs showing external‑to‑internal vs internal‑to‑internal scanning activity.
+
+> Sample Zeek conn log snippet shows fields: `source.ip`, `source.port`, `destination.ip`, `destination.port`, `conn_state`.
+- Answer lab questions about log‑files, internal scan entry‑count, external‑scanner‑IP; mark task complete.
+
+### Task 4 — Horizontal vs Vertical Scanning
+1. **Horizontal Scan**
+    - Same source IP, **single destination port**, many different destination‑IPs.
+    - Goal: Find every host on network that has one specific port open. Example: WannaCry scanning port 445 SMB across many hosts.
+    - Log signature: repeated events → same `destination.port`, varying `destination.ip`.
+
+2. **Vertical Scan**
+    - Same source IP, **single destination‑IP**, many different destination‑ports.
+    - Goal: Footprint one specific target host; enumerate all open ports/services running on that machine.
+    - Log signature: repeated events → fixed `destination.ip`, varying `destination.port`.
+
+> Attackers may perform mixed horizontal + vertical scan combinations.
+- Analyze lab CSV logs to identify scanned IP‑range, vertical‑scan target‑IP and scanned ports; mark task finished.
+
+### Task 5 — The Mechanics of Scanning
+Three common scan‑techniques:
+1. **Ping Sweep (ICMP sweep)**
+    - Send ICMP echo‑request packets. Host replies with ICMP echo‑reply if alive.
+    - Many organisations block ICMP at firewalls → ping‑sweep can fail to detect live hosts.
+
+2. **TCP SYN Scan (half‑open scan)**
+    - Scanner sends only SYN packet.
+    - SYN‑ACK reply → port open; RST reply → port closed.
+    - Does **not complete full TCP three‑way handshake**. Stealthy, hard to detect.
+    - Zeek `conn_state: S0` = saw SYN only, no completion of handshake (classic SYN‑scan indicator).
+
+3. **UDP Scan**
+    - Send empty UDP packets to target ports.
+    - Closed port → host replies ICMP port‑unreachable.
+    - No reply received → scanner assumes port open (unreliable indicator).
+    - Slow scan type because it relies on timeouts.
+
+> Defender note: Document internal authorised scanner IPs and schedules; add them to allow‑lists to eliminate alert noise.
+
+#### Lab with Kibana (Elastic Discover)
+1. Access `http://MACHINE_IP:5601` login: `elastic` / `changeme`
+2. Left‑menu hamburger → **Discover**
+3. Data view: `All logs`; set time filter to `Search entire time range`
+4. Use `+` next to field‑names to add columns to table view (`source.ip`, `destination.ip`, `destination.port`, `zeek.conn.conn_state`, `network.protocol`)
+5. Hover values → filter for / filter‑out specific field‑values to isolate scan‑related events.
+6. Answer lab questions: ping‑sweep source‑IP, scan‑type from `conn_state` value, presence of UDP‑scan events(Y/N).
+- Complete task questions; mark task done.
+
+### Task 6 — Conclusion
+- Recap key concepts:
+  - Network discovery = attacker mapping target assets. Defenders also run scanning for asset inventory / vulnerability audits.
+  - External scanning (low‑severity: Reconnaissance ATT&CK) vs Internal scanning (high‑severity: Discovery ATT&CK; attacker is inside network).
+  - Horizontal scan: same port across many hosts; Vertical scan: many ports against single host.
+  - Scan mechanics: Ping‑sweep(ICMP), TCP‑SYN half‑open scan, UDP scan.
+  - Detection workflow: Inspect log source‑ip / dest‑ip / dest‑port patterns in CLI or Kibana Discover view.
+- Reading‑only conclusion task, mark finished.
+
+## What I Learned
+- Network discovery scanning is not automatically malicious; defenders also perform scanning operations. Context is required for SOC triage.
+- Severity difference is critical:
+  - External scan: attacker outside your perimeter (MITRE Reconnaissance), low severity.
+  - Internal scan: attacker has foothold inside your LAN (MITRE Discovery), high‑severity incident response trigger.
+- Scan pattern signatures in logs:
+  - Horizontal: same dest‑port, many dest‑IPs.
+  - Vertical: same dest‑IP, many dest‑ports.
+- Scan‑techniques:
+  1. Ping‑sweep uses ICMP echo‑request to find live hosts, often blocked by firewalls.
+  2. TCP‑SYN (half‑open) scan sends SYN only, no full 3‑way‑handshake; Zeek `conn_state:S0` is indicator.
+  3. UDP scan is slow and unreliable, depends on ICMP port‑unreachable responses and timeouts.
+- Practical tooling: Linux CLI (`head`, `cut`) for raw CSV log inspection; Kibana Discover to add columns and filter Zeek conn‑log fields.
+
+## Challenges & Observations
+> - Internal scanning alerts are high‑priority! Just blocking the source IP is not enough; you need full IR to find how attacker gained initial access.
+> - `conn_state:S0` in Zeek logs is strong indicator for TCP SYN half‑open scanning activity.
+> - Authorised internal vulnerability scanners create scanning‑like log noise; maintain allow‑lists to reduce false‑positive alerts.
+
+## Useful Notes
+> CLI reference for lab CSV logs
+```bash
+cd /home/ubuntu/Downloads/logs
+head -n 2 logfilename.csv
+cut -d',' -f<field‑number> logfilename.csv
+```
+> Kibana access
+> URL: `http://MACHINE_IP:5601`
+> User: `elastic`
+> Password: `changeme`
+> Path: Hamburger‑menu → Discover → Data‑view: All logs → expand time‑range.
+
+## Personal Takeaways
+> Being able to differentiate scanning patterns is a core Tier‑1 SOC skill. The most important takeaway is **severity difference between external and internal scanning**. Internal scanning means an adversary is already inside your network and must trigger incident‑response, not just a simple firewall block.
