@@ -1,0 +1,167 @@
+# TryHackMe: Wireshark: Traffic Analysis
+> Room URL: https://tryhackme.com/room/wiresharktrafficanalysis
+> Date completed: 2026‑12‑24
+> Difficulty: Medium
+> Category: Blue Team / NTA‑Wireshark‑Threat‑Hunting / SAL1 Prep
+
+## Room Goal
+Apply Wireshark practical threat‑hunting and anomaly‑detection skills against real‑style malicious PCAP captures. Analyse Nmap scanning activity, ARP‑poisoning MITM attacks, identify hosts via DHCP / NetBIOS / Kerberos, investigate DNS & ICMP tunneling exfiltration, inspect clear‑text protocols (FTP, HTTP), and perform TLS/HTTPS decryption using RSA private keys. Includes bonus hunt‑challenges for finding clear‑text credentials and producing actionable analyst results. Deployable VM / split‑view lab contains multiple exercise `.pcapng` capture files.
+
+## Prerequisites
+- Completed **Wireshark: The Basics** and **Wireshark: Packet Operations**
+- Solid understanding of Wireshark display‑filters, statistics menu, TCP/IP protocol behaviour
+- Use lab VM split‑view; PCAP files are located under `Desktop/exercise‑pcaps/`
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: This is the third Wireshark room in the series. Move from basic packet inspection to **security‑focused traffic anomaly analysis**. Work through multiple malicious capture files containing real adversarial activity: port‑scanning, MITM, tunneling, credential leaks and encrypted TLS traffic decryption.
+- Learning Objectives:
+  - Detect Nmap port‑scan patterns within PCAP
+  - Analyse ARP poisoning / Man‑in‑the‑Middle attack traffic
+  - Identify hosts via DHCP, NetBIOS, Kerberos protocol artifacts
+  - Discover data exfiltration over DNS tunneling and ICMP tunneling
+  - Inspect plain‑text FTP and HTTP traffic for leaked credentials
+  - Decrypt HTTPS/TLS captures using RSA private key material
+  - Hunt for clear‑text credentials and produce actionable investigation results
+- Read intro, start lab VM/split‑view environment; mark task finished.
+
+### Task 2 — Nmap Scans
+PCAP demonstrates classic Nmap scan signatures; recognise scan‑specific TCP flag combinations and ICMP responses.
+Key filter patterns:
+- TCP‑Connect scan: `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size >1024`
+- Closed‑UDP port responses return `icmp.type==3 and icmp.code==3` (Destination Unreachable / Port Unreachable)
+
+Lab workflow:
+1. Open Nmap‑related exercise PCAP.
+2. Apply filters to count TCP‑Connect scan packets.
+3. Identify scan‑type used against TCP port 80.
+4. Count ICMP port‑unreachable messages from UDP scanning.
+5. Find open UDP port within port‑range 55‑70.
+> Core concept: Nmap scan patterns create very distinct packet‑level fingerprints visible in PCAP files.
+- Answer scan‑detection questions; mark task done.
+
+### Task 3 — ARP Poisoning & Man In The Middle!
+PCAP path: `Desktop/exercise‑pcaps/arp/Exercise.pcapng`
+- ARP poisoning attack: Attacker sends forged ARP replies to poison LAN host ARP caches, forcing traffic to flow through attacker MAC‑address (MITM position). IP addresses remain unchanged but Layer‑2 MAC‑address diverges.
+- Useful filters:
+    - Detect duplicate‑address conflict events: `arp.duplicate‑address‑detected`
+    - Filter attacker‑originated ARP requests: `arp.opcode ==1 and arp.src.hw_mac == <attacker‑mac>`
+    - Observe MITM‑forwarded HTTP traffic: `http and eth.addr == <attacker‑mac>`
+
+Lab workflow:
+1. Open ARP‑poisoning PCAP; identify attacker hardware MAC‑address from duplicate‑address detection events.
+2. Count attacker‑crafted ARP‑request frames.
+3. Count HTTP packets traversing attacker MITM MAC.
+4. Inspect POST requests to `/secured/newuser.php` to recover sniffed usernames / passwords.
+5. Extract credentials and comment‑field values from captured form submissions.
+> Important observation: MITM works at Layer 2 (MAC), not Layer 3 (IP). IP addresses stay original, destination MAC points to attacker host.
+- Complete ARP‑poisoning scenario questions; mark task complete.
+
+### Task 4 — Identifying Hosts: DHCP, NetBIOS and Kerberos
+Learn to fingerprint internal hosts from non‑IP protocol artifacts:
+1. **DHCP**: Discover hostnames, MAC‑addresses, assigned IP leases inside DHCP discover / offer / request / ACK messages.
+2. **NetBIOS**: Windows‑oriented protocol; reveals workstation hostnames via `NBSS` / NBNS traffic.
+3. **Kerberos**: Active‑Directory authentication protocol; `KRB5` packets contain client workstation names, usernames, service‑principal‑names (SPNs).
+
+Lab workflow:
+1. Load exercise PCAP.
+2. Use display‑filters to isolate DHCP, NetBIOS, Kerberos traffic.
+3. Extract host‑names, usernames and workstation identifiers without relying purely on IP addresses.
+> SOC analyst use‑case: IP addresses can be dynamic / NAT‑rewritten; DHCP/NetBIOS/Kerberos give reliable host identity context.
+- Answer host‑identification knowledge‑check questions; mark task finished.
+
+### Task 5 — Tunneling Traffic: DNS and ICMP
+Exfiltration / C2 over non‑traditional protocols:
+1. **ICMP Tunneling**: Data is hidden inside ICMP echo‑request / echo‑reply payload bodies. Filter hint: `icmp && data.len > 64` to spot oversized ICMP data payloads. In sample PCAP, SSH traffic is encapsulated inside ICMP packets.
+2. **DNS Tunneling**: Data embedded within DNS query subdomains or TXT‑record payloads. Long random‑looking query‑names are a key indicator of DGA / DNS tunneling activity.
+
+Lab workflow:
+1. Open `icmp‑tunnel.pcap`; inspect large‑size ICMP data payloads, identify encapsulated SSH traffic.
+2. Open `dns.pcap`; hunt for suspicious long random DNS query names characteristic of tunneling.
+> Key takeaway: Firewalls often permit ICMP and DNS; adversaries abuse these protocols to smuggle data past perimeter security.
+- Answer tunneling‑detection questions; mark task done.
+
+### Task 6 — Cleartext Protocol Analysis: FTP
+PCAP path: `Desktop/exercise‑pcaps/ftp/ftp.pcap`
+- FTP sends credentials and file‑operations in completely un‑encrypted clear‑text.
+- Filter for failed logins: `ftp.response.code == 530`
+- Successful logins allow file upload / download actions. Use **Follow TCP Stream** to reconstruct full FTP conversation.
+- Observe attacker `CHMOD 777` command used to set world‑writable permissions on uploaded malicious files.
+
+Lab workflow:
+1. Load ftp.pcap; count incorrect login attempts.
+2. Locate successful login session; follow TCP stream.
+3. Identify size of file accessed by ftp user account; spot CHMOD‑777 permission‑change command.
+> Risk: FTP is legacy insecure protocol; all credentials and file commands visible to anyone capturing traffic.
+- Answer FTP‑analysis questions; mark task complete.
+
+### Task 7 — Cleartext Protocol Analysis: HTTP
+HTTP transmits everything in plain‑text (headers, form‑POST credentials, URI parameters).
+Lab workflow:
+1. Open `user‑agent.cap` exercise capture.
+2. Inspect `http.user_agent` field values; count anomalous / suspicious user‑agent strings.
+3. Use Follow‑TCP‑Stream to read complete HTTP‑request‑response conversations.
+4. Inspect POST form‑data for leaked usernames and passwords sent in clear‑text.
+> Note: User‑agent strings can reveal malware / automated tooling when they deviate from normal browser signatures.
+- Complete HTTP‑analysis questions; mark task finished.
+
+### Task 8 — Encrypted Protocol Analysis: Decrypting HTTPS
+HTTPS/TLS traffic is encrypted at transport layer; raw packet payload looks like binary garbage. Wireshark can decrypt TLS traffic if you possess the server’s **RSA private key file**.
+
+TLS decryption setup steps inside Wireshark:
+1. `Edit → Preferences → Protocols → TLS`
+2. Add new RSA key entry: supply IP, port, protocol (`http`), full path to private‑key file.
+3. After configuration, Wireshark will automatically decode TLS‑application‑data into plain‑text HTTP streams.
+4. You can then use `File → Export Objects → HTTP` to extract files from decrypted traffic.
+
+Lab workflow:
+1. Load TLS‑capture PCAP from lab VM.
+2. Import provided RSA private‑key for decryption.
+3. Verify TLS streams are now readable plain‑text HTTP.
+4. Export HTTP‑object from decrypted stream and retrieve embedded challenge flag.
+> Important limitation: RSA‑key decryption only works with static RSA key‑exchange; **does not work with modern TLS 1.3 / Ephemeral‑DHE (Perfect Forward Secrecy)**.
+- Answer HTTPS‑decryption questions and retrieve flag; mark task done.
+
+### Task 9 — Bonus: Hunt Cleartext Credentials!
+Challenge hunt exercise: Scan across multiple protocol captures (FTP, HTTP, form‑POST data) to locate additional leaked plain‑text usernames and passwords buried within the PCAP dataset. Combine display‑filters, Follow‑TCP‑Stream and export‑objects functionality.
+- Complete credential‑hunting bonus questions; mark task finished.
+
+### Task 10 — Bonus: Actionable Results!
+Simulate SOC‑analyst reporting workflow: Take all observed artifacts (IOCs, suspicious host‑names, credentials, attack‑types) from PCAP analysis and produce concise, actionable findings suitable for a security incident ticket / report. Translate raw packet observations into human‑readable security‑relevant conclusions for stakeholders.
+- Complete reporting‑oriented bonus task; mark task done.
+
+### Task 11 — Conclusion
+- Recap: Real‑world malicious traffic analysis skills: detect Nmap scans, spot ARP‑poisoning MITM attacks, identify hosts from DHCP/NetBIOS/Kerberos, find ICMP/DNS tunneling exfiltration, inspect clear‑text FTP/HTTP credentials, decrypt TLS/HTTPS with RSA private‑keys. Bonus tasks reinforce credential‑hunting and analyst‑report‑writing practice.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- Nmap port‑scans produce distinct packet‑level fingerprints; TCP‑Connect scan flags and ICMP port‑unreachable responses can be filtered to detect scanning activity.
+- ARP poisoning MITM operates at Layer 2 (MAC‑address), IP‑addresses remain unchanged; detect from duplicate‑ARP‑address warnings in PCAP.
+- You do not only rely on IP‑addresses for host‑identification: DHCP, NetBIOS and Kerberos expose workstation‑names, usernames even when IP is dynamic or NAT‑translated.
+- Tunneling threats: Adversaries smuggle C2/exfiltration data inside ICMP or DNS payloads; look for unusually large payload lengths inside these protocols.
+- Legacy FTP transmits credentials and file‑operations completely in clear‑text; attacker `CHMOD 777` is a common malicious FTP‑post‑upload action.
+- Plain‑text HTTP POST form‑data leaks user credentials; anomalous user‑agent strings can indicate malware / tooling.
+- Wireshark can decrypt TLS/HTTPS traffic if given server RSA private‑key; this fails with PFS‑ephemeral cipher suites (TLS 1.3). After decryption you can export HTTP objects from capture.
+- SOC‑analyst workflow: After you find artifacts in PCAP, translate raw packet‑level evidence into actionable written incident‑reporting.
+
+## Challenges & Observations
+> - ARP‑poisoning MITM detection requires inspecting Layer‑2 MAC addresses; filtering purely by IP will miss evidence.
+> - ICMP tunneling is not visible from standard firewall logs; you need full‑packet capture to spot oversized ICMP payloads.
+> - RSA‑private‑key TLS decryption will **not work for modern TLS using Perfect Forward Secrecy**.
+> - Follow‑TCP‑Stream is indispensable for reconstructing human‑readable conversations from fragmented FTP / HTTP packets.
+
+## Useful Notes
+> Wireshark threat‑hunting filter snippets
+| Filter | Purpose |
+|---|---|
+| `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size>1024` | Detect Nmap TCP‑Connect scan |
+| `icmp.type==3 and icmp.code==3` | UDP‑scan closed‑port ICMP replies |
+| `arp.duplicate‑address‑detected` | ARP‑poisoning / IP‑conflict events |
+| `icmp && data.len > 64` | Hunt oversized ICMP payloads for ICMP tunneling |
+| `ftp.response.code == 530` | FTP failed login responses |
+
+> TLS Decryption path: `Edit → Preferences → Protocols → TLS → add RSA key file`
+
+## Personal Takeaways
+> This room simulates real SOC‑incident PCAP analysis work. As analyst you must move past just reading protocol headers; you look for **anomalies**. Full‑packet capture reveals threats (ARP‑poisoning, ICMP tunneling) that regular device logs often miss. Also important to understand the limitations of TLS decryption with static RSA keys.
