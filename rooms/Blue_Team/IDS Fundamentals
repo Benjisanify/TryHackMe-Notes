@@ -1,0 +1,170 @@
+# TryHackMe: IDS Fundamentals
+> Room URL: https://tryhackme.com/room/idsfundamentals
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / IDS‑IPS‑Snort‑Fundamentals / SAL1 Prep
+
+## Room Goal
+Learn Intrusion Detection System (IDS) core concepts, differentiate IDS vs IPS, HIDS vs NIDS, signature‑based vs anomaly‑based detection. Get hands‑on experience with Snort (open‑source IDS/IPS). Understand Snort rule structure, practice running Snort in different operational modes and complete lab exercises to write and test basic detection rules against live generated traffic. Premium deployable VM included.
+
+## Prerequisites
+- Basic Linux CLI knowledge
+- Completed Network Traffic Basics / Wireshark rooms
+- Deploy lab VM for Task4‑5; Snort pre‑installed. Main config path: `/etc/snort/snort.conf`, local rules location `/etc/snort/rules/local.rules`.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — What Is an IDS
+- Room overview: An **Intrusion Detection System (IDS)** monitors hosts or network for suspicious/malicious activity and generates alerts. An **Intrusion Prevention System (IPS)** goes one‑step further and actively blocks malicious traffic inline.
+- Key definitions:
+  - IDS: Detect, log, alert (passive monitoring). Does **not** block traffic.
+  - IPS: Detect + actively drop/reject malicious packets (inline active prevention).
+- Learning Objectives:
+  - Understand IDS / IPS purpose and difference
+  - Classify IDS by deployment type (HIDS / NIDS)
+  - Classify IDS by detection methodology (signature‑based / anomaly‑based)
+  - Learn Snort architecture, rule syntax, run‑modes
+  - Write & test custom Snort rules in practical lab
+- Read intro text; mark task finished.
+
+### Task 2 — Types of IDS
+Two primary classification axes: **Deployment Location** and **Detection Methodology**
+
+#### By Deployment
+1. **HIDS (Host‑based Intrusion Detection System)**
+    - Installed locally on individual endpoints/servers.
+    - Monitors local activity: file integrity, process execution, system logs, registry changes, user logins.
+    - Pros: Deep host‑level visibility. Cons: Must deploy agent on every machine; consumes host CPU/RAM resources.
+    - Examples: OSSEC, OSQuery.
+
+2. **NIDS (Network‑based Intrusion Detection System)**
+    - Central network sensor (SPAN / TAP port), monitors network traffic for entire segment.
+    - Observes packet‑level network flows between hosts. No agent required on endpoints.
+    - Pros: Single sensor covers many devices. Cons: Limited visibility inside encrypted traffic, cannot inspect host‑internal events.
+    - Examples: Snort NIDS mode, Suricata.
+
+#### By Detection Methodology
+1. **Signature‑based (Misuse‑based)**
+    - Uses predefined signatures/rules matching known attack patterns (malicious byte‑sequences, port combinations).
+    - ✅ Fast, low false‑positives for known threats.
+    - ❌ Cannot detect zero‑day / previously‑unknown attacks; requires constant rule‑set updates.
+
+2. **Anomaly‑based (Behaviour‑based)**
+    - Builds baseline of “normal” traffic/host behaviour; alerts on deviations from baseline.
+    - ✅ Can detect unknown / zero‑day attacks with no existing signature.
+    - ❌ Higher false‑positive rate; requires good baseline training data.
+
+> Note: IPS can also be HIPS (host‑ips) or NIPS (network‑ips).
+- Complete classification knowledge‑check questions; mark task done.
+
+### Task 3 — IDS Example: Snort
+Snort is open‑source rule‑driven NIDS/NIPS developed by Martin Roesch, maintained by Cisco Talos.
+
+**Three core Snort operating modes**
+1. **Sniffer Mode**: Read and print raw network packets to console; for simple traffic viewing.
+2. **Logger Mode**: Capture packets and write them to disk/log files.
+3. **IDS / IPS Mode**: Evaluate traffic against rule‑sets.
+    - IDS mode (passive): generate alerts only.
+    - IPS inline mode (`‑Q --daq afpacket`): can `drop` / `reject` matching packets to stop threats.
+
+**Snort Rule Structure**
+Two main parts: **Rule Header** + **Rule Options (parentheses)**
+```
+alert icmp any any -> $HOME_NET any (msg:"Ping detected"; sid:10001; rev:1;)
+```
+- Header fields:
+  1. Action: `alert / log / pass / drop / reject`
+  2. Protocol: `tcp / udp / icmp / ip`
+  3. Source‑IP, source‑port
+  4. Direction operator: `->` one‑way; `<>` bidirectional
+  5. Destination‑IP, destination‑port
+- Rule options `( )`:
+  - `msg:"text"`: human‑readable alert message
+  - `sid`: Signature ID (local rules start at 100000+)
+  - `rev`: revision number for rule updates
+  - `content:"string"`: match payload byte‑string
+  - other modifiers: `nocase`, `flow`, `dsize` etc.
+
+Important files:
+- `/etc/snort/snort.conf`: main configuration, defines `$HOME_NET` variables and includes rule‑files
+- `/etc/snort/rules/local.rules`: place for your custom local rules
+- `/var/log/snort`: default Snort log output directory.
+- Answer Snort concept‑check questions; mark task complete.
+
+### Task 4 — Snort Usage
+Lab VM required. Common Snort CLI arguments reference:
+| Argument | Purpose |
+|---|---|
+| `-c <config>` | Specify path to snort.conf configuration file |
+| `-T` | Test config / rules for syntax errors (always test before production!) |
+| `-i <iface>` | Select network interface to listen on |
+| `-A console` | Print alerts directly to console (real‑time view) |
+| `-q` | Quiet mode; suppress large startup banner output |
+| `-l /var/log/snort` | Set log output directory |
+| `-Q --daq afpacket` | Enable inline IPS mode for dropping packets |
+
+Example test command (IDS mode on loopback interface):
+```bash
+sudo snort -q -l /var/log/snort -i lo -A console -c /etc/snort/snort.conf
+```
+Workflow tips:
+1. Always test rules/config first with `sudo snort -T -c /etc/snort/snort.conf` to catch syntax errors.
+2. Write custom rules into `local.rules`.
+3. Generate test traffic (e.g. `ping 127.0.0.1`) in second terminal to trigger your rule for validation.
+- Read usage documentation; complete knowledge‑check; mark task finished.
+
+### Task 5 — Practical Lab
+Full hands‑on exercise:
+1. Open lab VM terminal; edit local rules file: `sudo nano /etc/snort/rules/local.rules`
+2. Write multiple custom Snort detection rules:
+   - Example rule 1: Alert on ICMP ping traffic to home‑net
+   - Example rule 2: Alert on specific TCP port / payload‑content signatures
+3. Validate rule‑set syntax with `snort -T`
+4. Run Snort IDS mode with console alerts
+5. Generate matching test traffic from second terminal and verify alerts fire as expected
+6. Modify rules, test variations, answer lab challenge questions.
+
+> Critical note: Syntax errors in rules will prevent Snort from starting; always run config test before deployment.
+- Finish lab challenge questions; mark task complete.
+
+### Task 6 — Conclusion
+- Recap:
+  - IDS = detect‑and‑alert(passive); IPS = detect‑and‑block(active inline).
+  - Deployment types: HIDS (host‑agent) vs NIDS (network sensor).
+  - Detection types: signature‑based (known threats) vs anomaly‑based (baseline‑deviations, catches unknown threats).
+  - Snort is popular open‑source IDS/IPS; understand rule‑header + rule‑options, test config with `-T` before running.
+  - Lab workflow: write local.rules → test syntax → run snort → generate test traffic → validate alerts trigger.
+- Reading‑only conclusion; mark finished.
+
+## What I Learned
+- IDS performs detection‑alerting (passive), IPS adds active packet‑blocking inline prevention.
+- HIDS runs locally on hosts; sees file‑process‑log activity. NIDS monitors network traffic centrally from TAP/SPAN port.
+- Signature‑based detection matches known attack patterns; fast but cannot catch zero‑days. Anomaly‑based detects unknown threats but suffers higher false‑positive rate.
+- Snort rule structure: header(action‑proto‑ip‑port‑direction) + parenthesised options(msg, sid, rev, content…). Local custom rules should use SID >= 100000.
+- Important CLI flags: `‑T` config test, `‑A console` real‑time alert output, `‑Q --daq afpacket` for IPS inline drop capability.
+- Workflow best‑practice: always test rule syntax before starting Snort service to avoid startup failure.
+
+## Challenges & Observations
+> - Signature‑based IDS will miss brand‑new zero‑day attacks for which no rule exists.
+> - Do not skip `snort -T` syntax validation; a single typo in local.rules stops Snort entirely.
+> - NIDS cannot inspect payload inside fully encrypted TLS traffic; you need decryption visibility for that.
+
+## Useful Notes
+> Snort quick‑reference commands
+```bash
+# Test configuration & rules for syntax errors
+sudo snort -T -c /etc/snort/snort.conf
+
+# IDS mode console alerts on loopback interface
+sudo snort -q -l /var/log/snort -i lo -A console -c /etc/snort/snort.conf
+
+# Edit local custom rules
+sudo nano /etc/snort/rules/local.rules
+```
+> Key paths:
+> - Main config: `/etc/snort/snort.conf`
+> - Local custom rules: `/etc/snort/rules/local.rules`
+> - Log directory: `/var/log/snort`
+
+## Personal Takeaways
+> IDS/IPS are core security monitoring building blocks for SOC environment. Snort demonstrates how signature‑based detection works under‑the‑hood. Writing your own rules teaches you the trade‑offs: signature‑based detection is reliable for known threats but you must keep rules updated, and it will not catch novel unknown attacks.
