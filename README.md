@@ -17,13 +17,13 @@ A collection of notes from completed tryhackme rooms
 | Splunk: The Basics | [Room](https://tryhackme.com/room/splunk101) | [Notes](./rooms/Blue_Team/splunk‑the‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Splunk‑SIEM |
 | Investigating with ELK 101 | [Room](https://tryhackme.com/room/investigatingwithelk101) | [Notes](./rooms/Blue_Team/investigating‑with‑elk‑101.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Elastic‑Kibana‑KQL |
 | Introduction to SOAR | [Room](https://tryhackme.com/room/soar) | [Notes](./rooms/Blue_Team/introduction‑to‑soar.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑SOAR‑Automation |
-| Pyramid of Pain | [Room](https://tryhackme.com/room/pyramidofpainax) | [Notes](./rooms/pyramid‑of‑pain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Threat‑Intelligence‑IOC |
-| Cyber Kill Chain | [Room](https://tryhackme.com/room/cyberkillchainzmt) | [Notes](./rooms/cyber‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
-| Unified Kill Chain | [Room](https://tryhackme.com/room/unifiedkillchain) | [Notes](./rooms/unified‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
-| MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./rooms/mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
-| Summit | [Room](https://tryhackme.com/room/summit) | [Notes](./rooms/summit.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Pyramid‑of‑Pain‑Practical‑Purple‑Team |
-| Eviction | [Room](https://tryhackme.com/room/eviction) | [Notes](./rooms/eviction.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / MITRE‑ATT&CK‑APT‑Simulation |
-| Snort Challenge - Live Attacks | [Room](https://tryhackme.com/room/snortchallenges2) | [Notes](./rooms/snort‑challenge‑live‑attacks.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / NIDS‑IPS‑Snort |
-| Phishing Analysis Fundamentals | [Room](https://tryhackme.com/room/phishingemails1tryoe) | [Notes](./rooms/phishing‑analysis‑fundamentals.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
-| Phishing Emails in Action | [Room](https://tryhackme.com/room/phishingemails2rytmuv) | [Notes](./rooms/phishing‑emails‑in‑action.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
-| Phishing Analysis Tools | [Room](https://tryhackme.com/room/phishingemails3tryoe) | [Notes](./rooms/phishing‑analysis‑tools.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
+| Pyramid of Pain | [Room](https://tryhackme.com/room/pyramidofpainax) | [Notes](./rooms/Blue_Team/pyramid‑of‑pain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Threat‑Intelligence‑IOC |
+| Cyber Kill Chain | [Room](https://tryhackme.com/room/cyberkillchainzmt) | [Notes](./rooms/Blue_Team/cyber‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
+| Unified Kill Chain | [Room](https://tryhackme.com/room/unifiedkillchain) | [Notes](./rooms/Blue_Team/unified‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
+| MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./roomsBlue_Team//mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
+| Summit | [Room](https://tryhackme.com/room/summit) | [Notes](./rooms/Blue_Team/summit.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Pyramid‑of‑Pain‑Practical‑Purple‑Team |
+| Eviction | [Room](https://tryhackme.com/room/eviction) | [Notes](./rooms/Blue_Team/eviction.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / MITRE‑ATT&CK‑APT‑Simulation |
+| Snort Challenge - Live Attacks | [Room](https://tryhackme.com/room/snortchallenges2) | [Notes](./rooms/Blue_Team/snort‑challenge‑live‑attacks.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / NIDS‑IPS‑Snort |
+| Phishing Analysis Fundamentals | [Room](https://tryhackme.com/room/phishingemails1tryoe) | [Notes](./rooms/Blue_Team/phishing‑analysis‑fundamentals.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
+| Phishing Emails in Action | [Room](https://tryhackme.com/room/phishingemails2rytmuv) | [Notes](./rooms/Blue_Team/phishing‑emails‑in‑action.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
+| Phishing Analysis Tools | [Room](https://tryhackme.com/room/phishingemails3tryoe) | [Notes](./rooms/Blue_Team/phishing‑analysis‑tools.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
