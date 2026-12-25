@@ -1,0 +1,276 @@
+# TryHackMe: Snort
+> Room URL: https://tryhackme.com/room/snort
+> Date completed: 2026‑12‑24
+> Difficulty: Medium
+> Category: Blue Team / Snort‑IDS‑IPS‑Lab / Rule‑Writing / SOC‑L1‑Prep
+
+## Room Goal
+Hands‑on Snort lab room. Master Snort’s four core operating modes: **Sniffer Mode, Packet Logger Mode, IDS‑Mode, PCAP‑Investigation Mode**. Work with a dedicated lab VM, use the `traffic‑generator.sh` script to produce live test traffic, learn full Snort CLI parameter set, write and validate custom Snort rules, and analyse pre‑provided PCAP files with rule‑sets. Distinguish alert modes, logging formats (binary vs ASCII), and practice configuration validation.
+
+## Prerequisites
+- Completed **IDS Fundamentals** room
+- Working knowledge of Snort rule‑header / rule‑option basics
+- Basic Linux CLI skills
+- Deploy lab VM. Key directories:
+  - `~/Desktop/Task‑Exercises`: lab exercise resources
+  - `Task‑Exercises/Config‑Sample`: sample config/rule files
+  - `Task‑Exercises/Exercise‑Files`: PCAP/log files for tasks
+- Utility script: `sudo ./traffic‑generator.sh` to generate test network traffic.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Snort open‑source NIDS/NIPS by Martin Roesch / Cisco Talos. This practical lab teaches you to operate Snort across all four operating modes, work with live generated traffic and PCAP files, and build custom detection rules.
+- Learning Objectives:
+  - Understand Snort capabilities and operating modes
+  - Use Snort CLI parameters for sniffer, logger, IDS/IPS and PCAP analysis
+  - Work with binary and ASCII log output formats
+  - Understand alert output modes (`‑A console / fast / full / cmg / none`)
+  - Write, test and troubleshoot custom Snort rules
+- Read introduction; mark task finished.
+
+### Task 2 — Interactive Material and VM
+- Deploy VM, open split‑screen view.
+- `Task‑Exercises` folder contains two sub‑directories:
+  1. `Config‑Sample`: example config and rules (not active Snort instance config)
+  2. `Exercise‑Files`: task‑specific PCAP, log, rule files.
+- `traffic‑generator.sh`: sudo‑run script, select exercise type to produce matching live network traffic. It spawns secondary terminal showing traffic output.
+> Important: Start Snort first, **then run traffic generator**. Do not interrupt traffic unless wrong exercise selected.
+- Complete task question; mark task done.
+
+### Task 3 — Introduction to IDS / IPS
+Recap IDS / IPS categories and detection techniques:
+1. **IDS (passive‑alert only)**
+   - NIDS: monitor whole network segment
+   - HIDS: monitor single local host
+2. **IPS (active prevention)**
+   - NIPS: network‑wide inline protection
+   - NBA / Behaviour‑based IPS: baseline normal traffic, detect anomalies (needs training period)
+   - WIPS: wireless IPS
+   - HIPS: host‑based active prevention
+3. Detection methodologies:
+   - Signature‑based: match known attack patterns
+   - Behaviour‑based: detect deviations from baseline (zero‑day capable, higher FP)
+   - Policy‑based: compare activity against security‑policy rules
+
+Snort capabilities: live traffic analysis, probe/attack detection, packet logging, protocol analysis, real‑time alerting, pre‑processors, cross‑platform Linux/Windows.
+
+Three primary Snort operating modes:
+1. Sniffer Mode: dump raw packets to console
+2. Packet Logger Mode: write packets to disk
+3. IDS / IPS Mode: evaluate traffic against rule‑sets (IPS uses `‑Q --daq afpacket` inline)
+- Answer knowledge‑check multiple‑choice questions; mark task complete.
+
+### Task 4 — First Interaction with Snort
+Core CLI parameters:
+| Parameter | Purpose |
+|---|---|
+| `-V` | Print Snort build / version |
+| `-c <file>` | Specify configuration file |
+| `-T` | **Test config / rules for syntax errors** (critical pre‑run check) |
+| `-q` | Quiet mode; suppress startup banner text |
+
+Lab workflow:
+1. Check version: `snort -V`
+2. Validate default config: `sudo snort -c /etc/snort/snort.conf -T` → observe how many rules loaded
+3. Validate alternate config `snortv2.conf` → compare rule‑count
+> Best‑practice: Always run `-T` before starting Snort production‑mode to catch typos in rules/config.
+- Answer task questions about build number and rule counts; mark task finished.
+
+### Task 5 — Operation Mode 1: Sniffer Mode
+Sniffer mode prints raw packets to console; does **not write to disk**.
+Key sniffer‑mode flags:
+| Parameter | Purpose |
+|---|---|
+| `-v` | Verbose: IP / transport‑layer summary output |
+| `-d` | Show packet payload data |
+| `-e` | Show link‑layer (Ethernet) headers |
+| `-X` | Full hex + ASCII dump of entire packet |
+| `-i <iface>` | Select network interface for sniffing |
+
+Common combined usages:
+- `sudo snort -v`
+- `sudo snort -vd`
+- `sudo snort -de`
+- `sudo snort -X`
+
+Lab workflow:
+1. Start sniffer‑mode in one terminal
+2. Run `sudo ./traffic‑generator.sh` select ICMP/HTTP traffic in second terminal to generate live packets
+3. Observe console output differences for each flag combination
+> Use `Ctrl‑C` to terminate sniffer mode.
+- Practice with parameter combinations; mark task done.
+
+### Task 6 — Operation Mode 2: Packet Logger Mode
+Logger mode writes captured packets to disk.
+| Parameter | Purpose |
+|---|---|
+| `-l <directory>` | Set log output directory (default `/var/log/snort`) |
+| `-K ASCII` | Store logs in human‑readable ASCII format (creates IP‑named sub‑folders) |
+| `-r <file>` | **Read / process existing log / pcap file** |
+| `-n <num>` | Process only N packets then stop |
+
+Two log storage formats:
+1. **Binary (default snort.log.timestamp)**: tcpdump‑compatible pcap format; read with `snort -r`, tcpdump, Wireshark. **Not human‑readable in text editor**.
+2. **ASCII (`‑K ASCII`)**: human‑readable text files organised into source‑IP directories. Cannot be read back by `snort -r`.
+
+Lab workflow:
+1. Run logger‑mode: `sudo snort -dev -l .` → creates binary snort.log file in current folder
+2. Run `sudo snort -dev -K ASCII -l .` → creates ASCII IP‑directory structured logs
+3. Read binary log back: `sudo snort -r snort.log.<timestamp>`
+4. Combine `-r` with BPF filters e.g `sudo snort -r logfile.pcap icmp`
+> Note: Files created by sudo belong to root user; use `sudo chown` if you need regular‑user read‑access.
+- Work through TASK‑6 exercise‑files pcap and answer questions about source port, IP ID, referer, ack‑number, TCP‑80 packet count; mark task complete.
+
+### Task 7 — Operation Mode 3: IDS / IPS Mode
+IDS‑mode evaluates traffic against rule‑sets from configuration file.
+Key parameters:
+| Parameter | Purpose |
+|---|---|
+| `-c` | Load configuration |
+| `-T` | Test config syntax |
+| `-N` | Disable logging (alerts still active unless changed) |
+| `-D` | Daemon / background‑service mode (detach from console) |
+| `-A <mode>` | Select alert output mode |
+
+**Alert modes (`‑A`)**:
+1. `console`: print alerts directly to terminal console
+2. `cmg`: alert + full packet hex/text payload output on console
+3. `full`: full alert detail, written to alert file (no console output)
+4. `fast`: concise alert summary written to file (no console output)
+5. `none`: disable alert generation entirely
+
+**IPS inline‑mode parameters (active packet drop)**:
+```bash
+sudo snort -c /etc/snort/snort.conf -q -Q --daq afpacket -i eth0:eth1 -A console
+```
+- `-Q --daq afpacket`: enable inline DAQ for IPS drop/reject functionality
+- `-i eth0:eth1`: requires two bridged network interfaces for inline IPS operation
+> Rules with `drop` / `reject` actions will only take effect in this inline IPS mode.
+
+Lab workflow:
+1. Use pre‑existing ICMP test rule in `local.rules`
+2. Test different `-A` alert modes, daemon‑mode (`‑D`), disable‑logging (`‑N`)
+3. Run traffic‑generator to trigger alerts
+4. Observe `[Drop]` tag in console output when running true IPS inline mode
+> Kill background snort daemon: `ps -ef | grep snort` → `sudo kill -9 <pid>`
+- Complete TASK‑7 exercise, answer HTTP‑GET detection count question; mark task finished.
+
+### Task 8 — Operation Mode 4: PCAP Investigation
+Process offline pcap files with Snort using rule‑sets.
+PCAP‑processing CLI parameters:
+| Parameter | Purpose |
+|---|---|
+| `-r filename.pcap` | Process single pcap file |
+| `--pcap-list="a.pcap b.pcap"` | Process multiple pcap files |
+| `--pcap‑show` | Print which pcap file is currently being processed to console |
+
+Lab workflow:
+1. Process single pcap: `sudo snort -c /etc/snort/snort.conf -q -r mx‑1.pcap -A console`
+2. Process multiple pcaps with `--pcap‑list` + `--pcap‑show` to see source of each alert
+3. Answer exercise‑questions based on `mx‑1.pcap`, `mx‑2.pcap`, `mx‑3.pcap`: alert‑count, queued TCP segments, HTTP response‑headers detected etc.
+> Using configuration file with rules applies detection logic to stored pcaps, simulating what would have alerted during live capture.
+- Answer all TASK‑8 questions; mark task done.
+
+### Task 9 — Snort Rule Structure
+Snort rule = **Rule‑Header + Rule‑Options(parentheses)**
+
+Rule‑header components:
+`action protocol src‑ip src‑port direction dst‑ip dst‑port`
+
+**Primary rule actions**:
+- `alert`: generate alert + log packet (IDS‑mode)
+- `log`: log packet only, no alert
+- `drop`: drop packet (only works in inline IPS mode), log
+- `reject`: drop packet + send reset, log
+
+Supported protocols in rule‑header: `ip, tcp, udp, icmp`.
+
+IP/port syntax examples:
+- `any any`: match any‑ip any‑port
+- CIDR subnets: `192.168.1.0/24`
+- Multiple list: `[192.168.1.0/24, 10.0.0.0/8]`
+- Direction operators: `->` one‑way; `<>` bidirectional traffic
+
+Rule‑options inside `( )`:
+- `msg:"text message"` human‑readable alert string
+- `sid:100001` signature‑id (custom local rules start >= 100000)
+- `rev:1` rule revision number (increment when you modify rule logic)
+- `flags:S` match TCP flags (S=SYN, A=ACK, P=PSH etc.)
+- `id:35369` match IP‑ID header value
+- `content:"string"` match payload content (hex format `|XX XX|` supported)
+
+Lab exercises:
+1. Write rule matching specific IP‑ID value, run against `task9.pcap` → extract request‑name
+2. Write rule matching TCP SYN flag → count detected packets
+3. Write rule matching PSH‑ACK flags → count alerts
+4. Write rule matching UDP same‑src/dst‑ip → count matching packets
+> Important: Every time you edit rules run `sudo snort -T -c /etc/snort/snort.conf` to validate syntax errors. When modifying existing rule logic you must increment `rev:` value.
+- Answer all rule‑writing lab‑questions; mark task complete.
+
+### Task 10 — Essential Paths and Variables
+Summary of critical file‑paths and `snort.conf` key variables:
+- Main config: `/etc/snort/snort.conf`
+- Alternate config in lab: `/etc/snort/snortv2.conf`
+- Local custom‑rules file: `/etc/snort/rules/local.rules`
+- Default log directory: `/var/log/snort`
+- `$HOME_NET`: snort.conf variable defining internal trusted network range
+- `$EXTERNAL_NET`: variable for untrusted outside network
+
+> Best‑practice workflow summary:
+> 1. Write / edit rules inside `local.rules`
+> 2. Validate config with `snort -T`
+> 3. Execute Snort in desired operating‑mode (sniffer / logger / IDS / IPS / pcap‑processing)
+> 4. Generate / feed traffic to trigger rules for validation
+- Read summary notes; mark task finished.
+
+## What I Learned
+- Snort four major operating‑modes: Sniffer (console dump), Packet Logger (write disk), IDS/IPS (rule evaluation), PCAP‑investigation (process offline captures).
+- CLI parameter knowledge: `-V` version, `-T` config test, `-q` quiet, `-i` interface, `-v‑d‑e‑X` sniffer verbosity levels.
+- Logger mode: **binary (default pcap‑compatible)** vs **ASCII human‑readable format**. ASCII logs cannot be read back by Snort.
+- Alert modes (`‑A`): `console`, `cmg`, `fast`, `full`, `none`. Only `console` / `cmg` produce real‑time console alert output.
+- IPS inline mode requires `-Q --daq afpacket` and dual interfaces; `drop/reject` rule actions only work in this inline mode.
+- PCAP processing parameters: `-r` single‑pcap, `--pcap‑list` multiple pcaps, `--pcap‑show` label source pcap on output.
+- Snort rule‑header structure: `action protocol src‑ip src‑port direction dst‑ip dst‑port`. Rule‑options inside parentheses: `msg, sid, rev, flags, id, content`.
+- Critical workflow: **always test config with `-T` after modifying rules**. Increment `rev` when updating existing rule logic. Local custom rules should use SID >=100000.
+- Lab `traffic‑generator.sh` script is used to create repeatable live test‑traffic for validating Snort behaviour without real external network threats.
+
+## Challenges & Observations
+> - If you forget `-T` syntax check, a single typo in local.rules will completely prevent Snort from starting.
+> - IPS drop actions do nothing if you forget the `-Q --daq afpacket` inline DAQ flags; Snort will run as passive IDS only.
+> - ASCII format logs (`‑K ASCII`) are convenient for quick manual review but cannot be re‑processed by Snort; keep binary pcap format if you want to re‑run rule‑sets later.
+> - Daemon‑mode (`‑D`) detaches from terminal; you must use `ps` and `kill‑9` to stop background snort instance.
+
+## Useful Notes
+> Frequently used Snort reference commands
+```bash
+# Validate configuration & rules
+sudo snort -c /etc/snort/snort.conf -T
+
+# Sniffer mode full hex‑ascii dump
+sudo snort -X -i eth0
+
+# Logger‑mode binary output current directory
+sudo snort -dev -l .
+
+# Read binary pcap log
+sudo snort -r snort.log.<timestamp>
+
+# IDS mode console alerts
+sudo snort -c /etc/snort/snort.conf -A console
+
+# Inline IPS mode (drop matching packets)
+sudo snort -c /etc/snort/snort.conf -q -Q --daq afpacket -i eth0:eth1 -A console
+
+# Process multiple pcaps and show source‑pcap name
+sudo snort -c /etc/snort/snort.conf -q --pcap‑list="file1.pcap file2.pcap" --pcap‑show -A console
+```
+> Key lab paths:
+> - VM exercise resources: `~/Desktop/Task‑Exercises/`
+> - Local custom‑rules: `/etc/snort/rules/local.rules`
+> - Primary config: `/etc/snort/snort.conf`
+
+## Personal Takeaways
+> This lab solidifies hands‑on operational knowledge of Snort beyond just reading rule syntax. As SOC‑analyst you will need to troubleshoot Snort config, validate rules, test against both live traffic and saved PCAP evidence. The `-T` config test flag is one of the most important operational habits to avoid production outages caused by rule‑typos.
+
+Pass next TryHackMe room URL whenever you want to keep generating GitHub‑ready markdown notes.
