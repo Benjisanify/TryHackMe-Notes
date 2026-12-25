@@ -1,0 +1,138 @@
+# TryHackMe: Zeek Exercises
+> Room URL: https://tryhackme.com/room/zeekbroexercises
+> Date completed: 2026‑12‑24
+> Difficulty: Medium
+> Category: Blue Team / Zeek‑Bro‑NSM‑Network‑Security‑Monitoring / PCAP‑Analysis / SOC‑L1‑Prep
+
+## Room Goal
+Hands‑on practical Zeek (formerly Bro) lab room. Work through three separate threat‑hunting scenarios using PCAP artifacts. Generate and parse Zeek log files (`conn.log`, `dns.log`, `http.log`, `signatures.log` etc.) with `zeek‑cut`. Investigate DNS tunneling, phishing malware download activity and Log4Shell (Log4J) exploitation traffic. Lab VM provides exercise PCAPs and helper `clear‑logs.sh` script to clean‑up generated logs between scenarios.
+
+## Prerequisites
+- Complete the preceding **Zeek** (`zeekbro`) room
+- Understand Zeek core log types, `zeek‑cut` utility, Zeek signature/scripts
+- Basic Linux CLI skills
+- Deploy lab VM, use split‑view. Exercise files located on Desktop inside `Exercise‑Files/`:
+  - `anomalous‑dns/`: DNS tunneling PCAP
+  - `phishing/`: phishing download scenario PCAP
+  - `log4j/`: Log4Shell exploit PCAP + custom zeek detection script `detection‑log4j.zeek`
+- Each folder includes `clear‑logs.sh` helper script to wipe old zeek‑generated logs before running new analysis.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Apply Zeek network‑security‑monitoring skills on three real‑world‑style malicious PCAP scenarios. Generate zeek logs from pcaps, extract fields with `zeek‑cut`, perform threat hunting and answer investigative questions for each case.
+- Learning Objectives:
+  - Run Zeek against offline PCAP files
+  - Use `zeek‑cut` to parse and filter Zeek log fields on Linux command‑line
+  - Hunt DNS‑tunneling anomalies from `dns.log` and `conn.log`
+  - Investigate phishing malware‑download traffic via `http.log`
+  - Load custom Zeek detection‑scripts to detect Log4Shell exploit traffic
+  - Clean‑up logs with `clear‑logs.sh` between exercises
+- Start lab VM; mark task finished.
+
+### Task 2 — Anomalous DNS (DNS Tunneling Scenario)
+Directory: `Exercise‑Files/anomalous‑dns/`, PCAP: `dns‑tunneling.pcap`
+
+Lab workflow:
+1. Navigate to scenario directory, run `./clear‑logs.sh` to delete old log artifacts.
+2. Execute Zeek against pcap: `zeek -Cr dns‑tunneling.pcap` → generates full set of zeek log files.
+3. Investigate `dns.log` for DNS tunneling indicators: huge volume of repetitive DNS queries to suspicious subdomains.
+4. Use `zeek‑cut` utility to extract specific log fields for analysis:
+    - Count AAAA (IPv6) DNS record occurrences
+    - Extract `duration` field from `conn.log`; find longest network‑connection
+    - Extract `query` field from `dns.log`, filter & count unique queried domains
+    - Identify source IP performing anomalous DNS tunneling activity
+
+Key example commands:
+```bash
+# Count AAAA (IPv6) DNS records
+cat dns.log | zeek‑cut qtype_name | grep AAAA | wc -l
+
+# Get longest connection duration from conn.log
+cat conn.log | zeek‑cut duration | sort -r | head -1
+
+# Extract DNS query names
+cat dns.log | zeek‑cut query
+```
+
+> Observations: DNS tunneling creates massive amount of DNS requests to random‑looking subdomains of a single base domain. This is the smoking‑gun indicator for DNS exfiltration/C2.
+- Answer scenario investigative questions; mark task done.
+
+### Task 3 — Phishing Scenario
+Directory: `Exercise‑Files/phishing/`
+
+Lab workflow:
+1. Run `./clear‑logs.sh` to clean old logs.
+2. Run Zeek against phishing‑scenario PCAP to generate logs.
+3. Inspect `conn.log` to identify suspicious source IP address.
+4. Parse `http.log` to discover malicious domain hosting malware file download.
+5. Extract filename of malicious downloaded artifact. Take this file hash to VirusTotal for further analysis.
+6. From VirusTotal results determine file‑type, final dropped EXE filename and C2 contact domain of the malware.
+
+> Workflow note: Zeek http.log records HTTP request metadata, but you will need VirusTotal external lookup for deeper malware static analysis.
+- Answer phishing‑investigation questions; mark task complete.
+
+### Task 4 — Log4J (Log4Shell Exploit Scenario)
+Directory: `Exercise‑Files/log4j/`, PCAP: `log4shell.pcapng`, custom script: `detection‑log4j.zeek`
+
+Lab workflow:
+1. Execute `./clear‑logs.sh` to remove old log files.
+2. Run Zeek **with custom detection script** against exploit pcap:
+```bash
+zeek -Cr log4shell.pcapng detection‑log4j.zeek
+```
+3. The custom script generates `signatures.log` for exploit signature‑hits. Count total signature matches.
+4. Inspect `http.log`: identify scanning tool user‑agent, exploit‑request file‑extension.
+5. Review custom‑generated `log4j.log`; decode base64 payloads inside log entries to discover what commands attacker attempted to execute and what file was created on compromised host.
+
+> Key concept: Zeek can load custom `.zeek` scripts / signature rules to detect application‑specific exploits such as Log4Shell that default Zeek does not detect out‑of‑box.
+- Answer Log4Shell investigation questions; mark task finished.
+
+### Task 5 — Conclusion
+- Recap lab skills:
+  - Run Zeek offline against saved PCAP files (`zeek -Cr file.pcap`).
+  - `zeek‑cut` is essential CLI‑tool to extract individual fields from zeek tab‑separated log files for threat‑hunting.
+  - Helper `clear‑logs.sh` prevents old log‑files contaminating results between different lab scenarios.
+  - Detect DNS‑tunneling by analyzing volume‑anomalies in `dns.log`.
+  - Investigate phishing malware download artifacts from `http.log`, complement with external VT analysis.
+  - Load custom Zeek detection‑scripts/signatures to catch application‑level exploits like Log4Shell.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- Zeek can process saved offline PCAP files with `zeek -Cr <pcapfile>`, generating standard log‑set (conn.log, dns.log, http.log etc).
+- `zeek‑cut` utility parses zeek’s tab‑delimited logs; extract named fields directly for CLI‑based filtering, sorting and counting.
+- DNS tunneling IOC in `dns.log`: very high volume of repetitive DNS queries against random‑string subdomains.
+- Phishing investigations workflow: Zeek http.log gives download source‑IP, malicious domain and filename; then use VirusTotal for static malware analysis.
+- Zeek supports loading custom detection‑scripts/signature rules, which adds capability to detect application‑specific exploits like Log4Shell (Log4J).
+- Always clean‑up old zeek‑log artifacts between different analysis runs with provided `clear‑logs.sh` script to avoid mixing logs from different pcaps.
+
+## Challenges & Observations
+
+> - Without `zeek‑cut`, parsing Zeek tab‑separated logs manually on CLI is very cumbersome. This tool is indispensable for SOC analysts doing zeek‑based threat‑hunting.
+> - Default Zeek installation does **not** include rules for Log4Shell; you must load custom `.zeek` detection script.
+> - DNS tunneling does not always trigger obvious signature‑alerts; often you detect it via behavioural anomaly (request volume pattern) rather than static signature match.
+> - Zeek logs give you network metadata; for full malware static analysis you still need external resources like VirusTotal.
+
+## Useful Notes
+> Core Zeek & zeek‑cut lab commands
+```bash
+# Process offline pcap
+zeek -Cr capture.pcap
+
+# Process pcap + load custom detection script
+zeek -Cr log4shell.pcapng detection‑log4j.zeek
+
+# Extract single log‑field with zeek‑cut
+cat dns.log | zeek‑cut query
+
+# Clean old zeek‑logs (inside exercise‑folder)
+./clear‑logs.sh
+```
+> Lab VM file paths:
+> - Main exercises folder: `~/Desktop/Exercise‑Files/`
+> - Each scenario subdirectory contains PCAP + `clear‑logs.sh`
+
+## Personal Takeaways
+> This room is critical hands‑on practice for SOC‑level‑1 work with Zeek NSM. In real‑world IR you will often be given pcaps and use Zeek to generate structured logs, then use zeek‑cut on CLI to rapidly hunt for threat patterns without opening heavy GUI tools like Wireshark for every capture. Custom Zeek scripts extend detection capability for new vulnerabilities.
+
+Pass next TryHackMe room URL whenever you would like to keep generating GitHub‑ready markdown notes.
