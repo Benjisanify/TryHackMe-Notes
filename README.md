@@ -35,3 +35,4 @@ A collection of notes from completed tryhackme rooms
 | Wireshark: The Basics | [Room](https://tryhackme.com/room/wiresharkthebasics) | [Notes](./rooms/Blue_Team/wireshark‑the‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Wireshark‑PCAP‑Analysis |
 | Wireshark: Packet Operations | [Room](https://tryhackme.com/room/wiresharkpacketoperations) | [Notes](./rooms/Blue_Team/wireshark‑packet‑operations.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Wireshark‑PCAP‑Analysis |
 | Wireshark: Traffic Analysis | [Room](https://tryhackme.com/room/wiresharktrafficanalysis) | [Notes](./rooms/Blue_Team/wireshark‑traffic‑analysis.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / NTA‑Wireshark‑Threat‑Hunting |
+| NetworkMiner | [Room](https://tryhackme.com/room/networkminer) | [Notes](./rooms/Blue_Team/network‑miner.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / NTA‑Network‑Forensics‑NetworkMiner |
