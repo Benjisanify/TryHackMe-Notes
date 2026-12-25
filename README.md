@@ -20,3 +20,4 @@ A collection of notes from completed tryhackme rooms
 | Pyramid of Pain | [Room](https://tryhackme.com/room/pyramidofpainax) | [Notes](./rooms/pyramid‑of‑pain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Threat‑Intelligence‑IOC |
 | Cyber Kill Chain | [Room](https://tryhackme.com/room/cyberkillchainzmt) | [Notes](./rooms/cyber‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
 | Unified Kill Chain | [Room](https://tryhackme.com/room/unifiedkillchain) | [Notes](./rooms/unified‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
+| MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./rooms/mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
