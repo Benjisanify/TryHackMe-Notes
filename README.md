@@ -17,3 +17,4 @@ A collection of notes from completed tryhackme rooms
 | Splunk: The Basics | [Room](https://tryhackme.com/room/splunk101) | [Notes](./rooms/Blue_Team/splunk‑the‑basics.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Splunk‑SIEM |
 | Investigating with ELK 101 | [Room](https://tryhackme.com/room/investigatingwithelk101) | [Notes](./rooms/Blue_Team/investigating‑with‑elk‑101.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Elastic‑Kibana‑KQL |
 | Introduction to SOAR | [Room](https://tryhackme.com/room/soar) | [Notes](./rooms/Blue_Team/introduction‑to‑soar.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / SOC‑SOAR‑Automation |
+| Pyramid of Pain | [Room](https://tryhackme.com/room/pyramidofpainax) | [Notes](./rooms/pyramid‑of‑pain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Threat‑Intelligence‑IOC |
