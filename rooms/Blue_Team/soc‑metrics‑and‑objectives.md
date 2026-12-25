@@ -110,5 +110,3 @@ Interactive browser‑based challenge simulation:
 ## Useful Notes
 No VM, evtx or command‑line tools. Lab consists of calculation exercises and multiple‑choice scenario simulation.
 ves + update README progress tracker`
-
-Just share your next TryHackMe room URL and I will generate the next complete markdown note for your GitHub repo.
