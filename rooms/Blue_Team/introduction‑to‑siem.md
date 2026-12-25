@@ -132,7 +132,3 @@ No VM or evtx imports; lab is static browser‑simulated SIEM dashboard.
 **Relevant Windows Event‑ID Quick Reference**
 - 104 → Windows Event‑log cleared
 - 4688 → Windows process creation events
-
-3. Suggested commit message: `Add notes for Introduction to SIEM + update README progress tracker`
-
-Send over the next TryHackMe room URL whenever you want to continue building your notes repository.
