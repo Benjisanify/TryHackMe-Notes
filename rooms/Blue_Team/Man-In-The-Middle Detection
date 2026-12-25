@@ -1,0 +1,116 @@
+# TryHackMe: Man‑in‑the‑Middle Detection
+> Room URL: https://tryhackme.com/room/mitmdetection
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / SOC‑MITM‑Detection / Wireshark‑PCAP‑Analysis / SAL1 Prep
+
+## Room Goal
+Learn to detect **Man‑in‑the‑Middle (MITM)** attacks from a blue‑team perspective. Work through a chained attack scenario in a lab PCAP (`network‑traffic.pcap`): ARP spoofing → DNS spoofing → SSL‑stripping. Identify network‑level IOCs in Wireshark, understand attack mechanics, spot indicators of interception / redirection / downgrade‑to‑plain‑HTTP, and practice incident‑response considerations for MITM breaches. Premium room with deployable VM, PCAP file stored in `mitm_traffic` folder on desktop.
+
+## Prerequisites
+- Completed Wireshark: The Basics, Network Security Essentials, Network Discovery Detection
+- Understand ARP, DNS, HTTP/HTTPS TLS concepts
+- Deploy lab VM; open `network‑traffic.pcap` with Wireshark for all hands‑on analysis tasks.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: MITM attacks place an adversary in‑between two legitimate communicating parties to intercept, read, modify or redirect network traffic. This lab walks through a real‑world chained MITM attack chain: ARP spoofing for layer‑2 interception, DNS spoofing for hostname redirection, SSL‑stripping to downgrade HTTPS traffic to unencrypted HTTP and steal credentials. We analyse artifacts in a PCAP capture file using Wireshark.
+- Learning Objectives:
+  - Understand common MITM attack techniques (ARP spoofing, DNS spoofing, SSL‑stripping)
+  - Identify network‑based IOCs for each MITM variant in PCAP data
+  - Use Wireshark filters to isolate attack‑related packets
+  - Learn incident‑response considerations for detected MITM events
+- Read introduction; mark task finished.
+
+### Task 2 — Lab Connection
+- Start the deployable VM. The exercise PCAP file `network‑traffic.pcap` is located inside `~/Desktop/mitm_traffic`. Open the capture file with Wireshark for investigation.
+- Mark task complete.
+
+### Task 3 — MITM Attacks‑An Overview
+Common MITM attack techniques overview:
+1. **ARP Spoofing (Layer‑2)**. ARP protocol is stateless / unauthenticated. Attacker sends forged / gratuitous‑ARP replies to poison host ARP caches. Victims map gateway‑IP to attacker MAC; all traffic routes through attacker machine. (ATT&CK T1557.002).
+2. **DNS Spoofing**. Inject forged DNS responses, tricking victims to resolve legitimate hostnames to attacker‑controlled IP addresses. Redirects victims to fake malicious web‑sites.
+3. **SSL‑Stripping**. Active downgrade attack: intercept HTTPS requests, force the victim client to use plain‑HTTP instead of TLS‑encrypted HTTPS. Attacker can read credentials in clear‑text. Browser certificate warnings are often suppressed.
+
+> Chained attack flow used in lab: ARP spoof (get‑in‑the‑middle) → DNS spoof (redirect host‑name resolution) → SSL‑stripping (downgrade TLS to HTTP to harvest login credentials).
+- Complete overview knowledge‑check; mark task done.
+
+### Task 4 — Detecting ARP Spoofing
+**Key ARP spoofing indicators in PCAP**:
+- **Duplicate IP‑to‑MAC mappings**: Single IP address (e.g gateway `192.168.10.1`) claimed by **two different MAC addresses** (legitimate gateway MAC and attacker MAC).
+- Large volume of **gratuitous‑ARP replies (`arp.opcode == 2`)**: Unsolicited ARP responses without prior ARP request. Attacker broadcasts these to poison LAN‑host ARP‑caches.
+- Abnormal high ARP‑packet rate in short time‑window.
+
+#### Wireshark lab workflow
+1. Open `network‑traffic.pcap`. Filter for ARP traffic: `arp`.
+2. Filter ARP replies claiming gateway IP: `arp.opcode == 2 && arp.src.proto_ipv4 == 192.168.10.1` — reveals both legitimate gateway MAC and attacker‑impersonator MAC address.
+3. Observe gratuitous‑ARP flood from attacker host. Count legitimate gateway‑sourced ARP‑replies, identify attacker‑MAC used for impersonation.
+> Important: Gratuitous‑ARP = opcode 2 reply without matching prior ARP request; classic ARP‑poison signature.
+- Answer lab observation‑based questions; mark task complete.
+
+### Task 5 — Unmasking DNS Spoofing
+After poisoning ARP‑caches and gaining traffic interception position, attacker performs DNS spoofing. Forge fake DNS‑response packets for target domain `corp‑login.acme‑corp.local`. Victim receives falsified DNS A‑record resolving domain to attacker‑controlled IP instead of real server IP.
+
+**DNS spoofing indicators**:
+- Multiple DNS‑responses for same query from **different source‑IP addresses** (legitimate DNS server + attacker injected‑reply).
+- Unexpected resolved IP for known corporate domain.
+
+#### Wireshark lab workflow
+1. Filter DNS responses: `dns.flags.response ==1`
+2. Isolate legitimate DNS‑server replies: `dns.flags.response ==1 && ip.src ==8.8.8.8`
+3. Look for DNS‑responses originating from IP other than the configured DNS‑server. These are attacker‑forged DNS‑spoof replies for `corp‑login.acme‑corp.local` domain query.
+4. Note the fake IP returned by the spoofed DNS answer.
+- Answer DNS‑spoofing lab‑questions; mark task finished.
+
+### Task 6 — Spotting SSL Stripping in Action
+SSL‑stripping MITM downgrades victim connection from HTTPS to unencrypted HTTP. Victim’s browser sends login‑form credentials in plain‑text over HTTP, which the MITM attacker can read in‑transit.
+
+**SSL‑stripping indicators in PCAP**:
+1. Observe HTTP (not HTTPS/TLS) traffic for domain that *should* use HTTPS.
+2. Clear‑text POST form‑data containing username and password visible in HTTP payload.
+3. Absence of TLS handshake for this session, even though original request intended HTTPS.
+
+#### Wireshark lab workflow
+1. Locate HTTP‑POST packets related to `corp‑login.acme‑corp.local`.
+2. Right‑click packet → `Follow → HTTP Stream`. View reconstructed plain‑text login form‑submission, extract stolen credentials visible inside the stream.
+> Note: SSL‑stripping does not break existing TLS sessions; it actively intercepts and modifies the initial connection negotiation to force plain‑HTTP.
+- Answer SSL‑stripping lab‑questions; mark task done.
+
+### Task 7 — Conclusion & Room Wrap‑up
+- Recap chained MITM attack‑chain:
+  1. **ARP spoofing**: Layer‑2 poisoning with gratuitous‑ARP replies; duplicate IP‑MAC mappings indicate compromise. Puts attacker in‑traffic path.
+  2. **DNS spoofing**: Inject forged DNS responses to redirect victim hostname resolution to attacker‑IP.
+  3. **SSL‑stripping**: Downgrade HTTPS → plain‑HTTP, harvest clear‑text user‑credentials.
+- Defender mitigation summary:
+  - Network‑infrastructure: Dynamic ARP Inspection (DAI), DHCP‑snooping on managed switches to block ARP‑poisoning.
+  - Client‑side: HSTS to prevent SSL‑stripping downgrade‑attacks, DNSSEC for authenticated DNS responses.
+  - SOC detection: Monitor for duplicate IP‑MAC mappings, unusual gratuitous‑ARP flood, anomalous DNS‑replies, unexpected plain‑HTTP for known HTTPS‑only web‑services.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- **ARP‑spoofing (Layer 2 MITM)**: Relies on unauthenticated ARP protocol. Primary IOCs: duplicate IP‑to‑MAC mappings, flood of unsolicited gratuitous‑ARP (`opcode 2`) replies. Dynamic ARP Inspection (DAI) on switches mitigates this risk.
+- **DNS‑spoofing**: Attacker injects fake DNS‑response packets. Indicator: multiple differing DNS answers for same query coming from different source‑IPs. DNSSEC provides cryptographic authentication for DNS records.
+- **SSL‑stripping**: Active downgrade MITM attack converting HTTPS requests to plain‑HTTP. Allows attacker to capture credentials in‑clear‑text. HSTS browser security‑policy mitigates SSL‑stripping risk.
+- Full chained‑attack workflow: ARP‑poison to intercept traffic → DNS‑spoof to redirect target domain → SSL‑strip to steal plain‑text credentials.
+- Wireshark filters for MITM investigation: `arp`, `arp.opcode ==2`, `dns.flags.response ==1`, `Follow HTTP Stream` for inspecting stripped‑HTTP credential‑form‑posts.
+
+## Challenges & Observations
+> - ARP‑spoofing works only on the **same broadcast LAN segment**. Attacker needs local‑network access to execute this layer‑2 MITM.
+> - Gratuitous‑ARP packets are the smoking‑gun; normal production networks should not see large‑volume unsolicited ARP‑reply floods.
+> - HSTS prevents SSL‑stripping, but only after the very‑first successful HTTPS connection to the site.
+> - MITM IOCs are visible in full‑packet‑capture; pure‑flow‑metadata (NetFlow) often lacks the payload‑level detail needed to spot SSL‑stripping credential‑theft.
+
+## Useful Notes
+> Wireshark MITM‑analysis filter snippets
+| Filter | Purpose |
+|---|---|
+| `arp` | Show all ARP traffic |
+| `arp.opcode == 2` | Show all ARP reply packets (including gratuitous‑ARP) |
+| `dns.flags.response ==1` | Show all DNS response packets |
+| Right‑click → Follow → HTTP Stream | Reconstruct plain‑HTTP session for SSL‑stripped traffic |
+
+> Lab file path: `~/Desktop/mitm_traffic/network‑traffic.pcap`
+
+## Personal Takeaways
+> MITM attacks are powerful because they operate transparently from the end‑user perspective. As SOC‑analyst you rely on full‑packet capture to spot layer‑2 artifacts like duplicate ARP mappings and plain‑text credentials after SSL‑stripping. Modern network‑defences like DAI, DNSSEC and HSTS are designed to block these attack‑vectors at source.
