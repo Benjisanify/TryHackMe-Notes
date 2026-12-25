@@ -149,7 +149,3 @@ No lab VM or evtx files. All practical exercises are web‑research against publ
 - Tactic: `TA0003` (Persistence)
 - Technique: `T1566` (Phishing)
 - Sub‑technique: `T1566.001` (Spear‑phishing attachment)
-
- progress tracker`
-
-Send your next TryHackMe room URL whenever you want to keep building your GitHub notes repository.
