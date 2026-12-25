@@ -28,3 +28,4 @@ A collection of notes from completed tryhackme rooms
 | Phishing Emails in Action | [Room](https://tryhackme.com/room/phishingemails2rytmuv) | [Notes](./rooms/Blue_Team/phishing‑emails‑in‑action.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
 | Phishing Analysis Tools | [Room](https://tryhackme.com/room/phishingemails3tryoe) | [Notes](./rooms/Blue_Team/phishing‑analysis‑tools.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Analysis |
 | Phishing Prevention | [Room](https://tryhackme.com/room/phishingemails4gkxh) | [Notes](./rooms/Blue_Team/phishing‑prevention.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Email‑Security |
+| The Greenholt Phish | [Room](https://tryhackme.com/room/phishingemails5fgjlzxc) | [Notes](./rooms/Blue_Team/the‑greenholt‑phish.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Phishing‑Capstone‑Challenge |
