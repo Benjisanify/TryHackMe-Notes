@@ -23,3 +23,4 @@ A collection of notes from completed tryhackme rooms
 | MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./rooms/mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
 | Summit | [Room](https://tryhackme.com/room/summit) | [Notes](./rooms/summit.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Pyramid‑of‑Pain‑Practical‑Purple‑Team |
 | Eviction | [Room](https://tryhackme.com/room/eviction) | [Notes](./rooms/eviction.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / MITRE‑ATT&CK‑APT‑Simulation |
+| Snort Challenge - Live Attacks | [Room](https://tryhackme.com/room/snortchallenges2) | [Notes](./rooms/snort‑challenge‑live‑attacks.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / NIDS‑IPS‑Snort |
