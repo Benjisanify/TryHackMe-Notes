@@ -21,3 +21,4 @@ A collection of notes from completed tryhackme rooms
 | Cyber Kill Chain | [Room](https://tryhackme.com/room/cyberkillchainzmt) | [Notes](./rooms/cyber‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
 | Unified Kill Chain | [Room](https://tryhackme.com/room/unifiedkillchain) | [Notes](./rooms/unified‑kill‑chain.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Attack‑Frameworks |
 | MITRE | [Room](https://tryhackme.com/room/mitre) | [Notes](./rooms/mitre.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / MITRE‑ATT&CK‑Frameworks |
+| Summit | [Room](https://tryhackme.com/room/summit) | [Notes](./rooms/summit.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Pyramid‑of‑Pain‑Practical‑Purple‑Team |
