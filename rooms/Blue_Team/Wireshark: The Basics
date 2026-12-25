@@ -1,0 +1,114 @@
+# TryHackMe: Wireshark: The Basics
+> Room URL: https://tryhackme.com/room/wiresharkthebasics
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / NTA‑Wireshark‑PCAP‑Analysis / SAL1 Prep
+
+## Room Goal
+Get fundamental hands‑on Wireshark proficiency. Explore the Wireshark GUI layout, understand packet dissection pane components, navigate PCAP capture files, master display filters, and examine protocol headers inside provided sample packet captures. Build core practical skills required for network traffic analysis investigations. Lab includes downloadable PCAP files; no dedicated VM required.
+
+## Prerequisites
+- Completed **Network Traffic Basics** room
+- Basic TCP/IP stack knowledge
+- Download provided PCAP artifacts from room task pages for analysis exercises.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Wireshark is the world’s dominant open‑source packet capture and analysis tool for network traffic analysis. This room covers core GUI navigation, packet dissection, and filtering fundamentals.
+- Learning Objectives:
+  - Understand Wireshark main UI panes
+  - Interpret packet dissection of multi‑layer TCP/IP packets
+  - Navigate PCAP capture files efficiently
+  - Write and apply Wireshark display filters
+- Read overview text, mark task finished.
+
+### Task 2 — Tool Overview
+Wireshark main graphical UI panes:
+1. **Packet List Pane**: Top pane; summary table listing every captured packet (No., Time, Source, Destination, Protocol, Length, Info). Quick high‑level overview of entire capture.
+2. **Packet Details Pane**: Middle pane; hierarchical layered packet dissection view. Expand/collapse each TCP/IP protocol layer (Link, Internet, Transport, Application) to inspect individual header fields and values.
+3. **Packet Bytes Pane**: Bottom pane; raw hexadecimal + ASCII dump of the actual packet bytes. Shows raw wire‑level data.
+4. **Filter Bar**: Input field at top for applying **display filters** to show only matching packets (does **not** modify original PCAP file).
+
+Additional UI features: open saved `.pcap` / `.pcapng` capture files, time‑column configuration, colouring‑rules that colour‑code packets by protocol to improve readability.
+> Distinction: Capture filters apply *during traffic recording*. **Display filters apply only after capture, to filter the view of already‑saved PCAP.**
+- Complete UI‑identification knowledge‑check questions; mark task done.
+
+### Task 3 — Packet Dissection
+Practice dissecting full multi‑layer packets using sample PCAP. Each packet contains nested headers corresponding to TCP/IP stack layers:
+1. Frame (Link‑layer)
+2. Ethernet II
+3. Internet Protocol (IPv4 / IPv6)
+4. Transport protocol (TCP / UDP)
+5. Application‑layer protocol (HTTP, DNS etc.)
+
+Lab workflow:
+1. Load sample PCAP file provided in the room.
+2. Select an individual packet entry in Packet List pane.
+3. In Packet Details pane expand each layer one‑by‑one to inspect header key‑value fields:
+    - Ethernet: source / destination MAC addresses
+    - IPv4: src/dst IP, TTL, ID, fragment‑offset
+    - TCP: src/dst port, sequence‑number, ack‑number, TCP flags (SYN, ACK, PSH, FIN, RST)
+4. Cross‑reference with Packet Bytes pane to see raw hex/ASCII representation for the selected header field. Click a field in Details pane; Bytes pane jumps and highlights corresponding raw bytes.
+- Answer observation‑based questions inspecting header values from sample packets; mark task complete.
+
+### Task 4 — Packet Navigation
+Techniques for browsing large PCAP files:
+1. **Time column**: Shows elapsed time since capture start; can toggle format to absolute wall‑clock timestamp.
+2. `Go to Packet…` tool: Jump directly to packet by packet‑number.
+3. Follow TCP Stream: Reconstruct and view full reassembled application‑layer conversation (HTTP request‑response, etc). Extremely useful for reading human‑readable payload content.
+4. Find Packet: Search for string / hex value inside capture.
+5. Mark / Comment packets: Tag interesting packets for later review during investigation.
+
+Lab workflow:
+1. Use “Follow TCP Stream” on an HTTP conversation inside sample PCAP to view full reconstructed web request and response.
+2. Practice marking key packets and jumping to specific packet numbers.
+- Answer questions derived from reconstructed TCP stream content; mark task finished.
+
+### Task 5 — Packet Filtering
+**Display Filters syntax (post‑capture view filtering):**
+- Protocol‑only filter example: `http`, `dns`, `tcp`, `udp`
+- Field comparison operators: `==` equals, `!=` not‑equal, `>` greater‑than, `<` less‑than
+- Combine filters with boolean logic: `&&` (AND), `||` (OR), `!` (NOT)
+- Field‑specific filter examples:
+    - `ip.src == 10.10.10.5` → show packets originating from this source IP
+    - `ip.dst == 10.10.10.100` → show packets destined to target IP
+    - `tcp.port == 80` → TCP port 80 traffic
+    - `dns.qry.name == "tryhackme.com"` → DNS query for specific domain
+
+> Important: Display filters change only what you see on‑screen; they never delete or alter the underlying original PCAP file. Green filter‑bar = valid syntax; red bar = syntax error.
+
+Lab workflow:
+1. Apply multiple display filters against the room‑provided PCAP.
+2. Combine filter conditions using AND / OR operators to isolate specific hosts, ports and protocols.
+3. Answer challenge questions solved by constructing correct display‑filter expressions.
+- Complete filter‑based questions; mark task done.
+
+### Task 6 — Conclusion
+- Recap: Wireshark three main panes (Packet List, Packet Details, Packet Bytes). Packet dissection reveals layered TCP/IP header fields. Navigation tools include Go‑to‑packet, Follow‑TCP‑Stream, marking packets. Display filters allow flexible view‑time filtering without modifying PCAP source data.
+- Next steps: Practice more PCAP analysis challenges. Reading‑only conclusion task, mark finished.
+
+## What I Learned
+- Wireshark three core UI panes: Packet List (summary), Packet Details (hierarchical dissection), Packet Bytes (raw hex/ASCII).
+- Each captured packet encapsulates successive TCP/IP stack protocol headers; expand layers in Details pane to inspect individual header values. Selecting a header field highlights corresponding raw bytes in the bottom Bytes pane.
+- Follow TCP Stream reassembles full application‑level conversations from fragmented TCP packets.
+- Display filters work on already‑captured PCAP data for view filtering; green bar = valid syntax, red = syntax error, original PCAP remains unmodified.
+- Basic display‑filter syntax: protocol names, IP / port field comparisons, boolean operators `&& || !`.
+
+## Challenges & Observations
+> - Do not confuse capture‑filters (applied during recording) with display‑filters (applied after capture).
+> - Follow TCP‑Stream is indispensable for reading HTTP payloads that are split across multiple TCP segments.
+> - Red filter bar means your filter syntax is invalid and will return zero results.
+
+## Useful Notes
+> Wireshark quick‑reference
+| Item | Description |
+|---|---|
+| Packet List Pane | Top: high‑level packet summary table |
+| Packet Details Pane | Middle: expandable hierarchical protocol dissection |
+| Packet Bytes Pane | Bottom: raw hex + ASCII packet dump |
+| Display Filter | Filter what you see (does not edit PCAP file) |
+| Follow TCP Stream | Reconstruct full application conversation |
+
+## Personal Takeaways
+> Wireshark is foundational NTA tool for SOC analysts. Knowing how to dissect packets and write display‑filters is essential when investigating suspicious PCAP evidence from incidents.
