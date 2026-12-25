@@ -1,0 +1,139 @@
+# TryHackMe: Detecting Web DDoS
+> Room URL: https://tryhackme.com/room/detectingwebddos
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / DDoS‑Detection‑Defense / SIEM‑Log‑Analysis / SOC‑L1‑Prep
+
+## Room Goal
+Learn Denial‑of‑Service (DoS) and Distributed Denial‑of‑Service (DDoS) attack concepts targeting web services. Explore attacker motives, identify observable log‑based indicators, use SIEM for anomaly detection, and study mitigation & defensive strategies. Hands‑on deployable VM provides web access logs for practical DDoS‑pattern hunting exercises.
+
+## Prerequisites
+- Intro to Log Analysis, Web Security Essentials, Detecting Web Attacks
+- Basic understanding of HTTP web traffic and SIEM querying
+- Deploy lab VM; web access log artifacts available for analysis.
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: DoS / DDoS attacks aim to make web resources unavailable for legitimate users by overwhelming target capacity. Single‑source DoS vs multi‑source distributed DDoS. This room covers attack background, detection via logs/SIEM and defensive best‑practices.
+- Learning Objectives:
+  - Differentiate DoS and DDoS attack types
+  - Understand common attacker motives behind DDoS events
+  - Identify DDoS indicators within web‑server access logs
+  - Leverage SIEM to spot traffic anomalies and alert on DDoS conditions
+  - Review real‑world DDoS mitigation & defensive strategies
+- Start deployable lab VM; mark task finished.
+
+### Task 2 — DoS and DDoS Attacks
+**DoS (Denial‑of‑Service)**: Single source system targets victim. Overwhelms target CPU, memory, network bandwidth or application‑level resources to cause service outage. Easy to filter by blocking single attacking source‑IP.
+
+**DDoS (Distributed Denial‑of‑Service)**: Attack originates from **many distributed sources (botnet)**. Hundreds‑thousands of compromised hosts simultaneously send malicious traffic toward target. Harder to mitigate because traffic comes from large set of unique IP addresses.
+
+Three major DDoS attack layers:
+1. **Volume‑based (Network / Transport layer)**: Flood raw network bandwidth (UDP floods, SYN floods). Consume pipe capacity.
+2. **Protocol‑based**: Abuse protocol handshakes (SYN flood, fragmented packets). Exhaust server state‑table resources.
+3. **Application‑layer (HTTP DDoS / HTTP flood)**: Target web‑applications. Huge volume of legitimate‑looking HTTP GET/POST requests. App‑level flood consumes web‑server / backend‑database resources; hard to separate malicious bots from real visitors.
+
+> Important: This room focuses on **Application‑layer web DDoS (HTTP‑flood)**.
+- Complete DoS/DDoS knowledge‑check questions; mark task done.
+
+### Task 3 — Attack Motives
+Common real‑world reasons attackers launch DDoS:
+1. **Extortion**: Threaten DDoS unless victim pays ransom fee.
+2. **Revenge / Personal grievance**: Retaliation against organisation / individual.
+3. **Competitive sabotage**: Damage competitor business availability.
+4. **Distraction**: DDoS as smoke‑screen; draw security‑team attention away from simultaneous real breach / data‑theft operations.
+5. **Hacktivism**: Political / ideological protest.
+6. **Bragging‑rights / Proof‑of‑skill**: Show‑off capability within attacker communities.
+
+> Critical SOC note: Do **not automatically assume DDoS is only for taking sites offline**. DDoS can be a distraction cover‑up for other malicious activity.
+- Answer motive‑related questions; mark task complete.
+
+### Task 4 — Log‑Based Detection
+Analyse Apache/Nginx web access logs to spot application‑layer HTTP‑flood DDoS patterns.
+
+**Key log‑observable indicators for web DDoS**:
+1. Massive sharp spike in total request count within short time window.
+2. DoS signature: **one single IP address generating extremely high request volume**. Easy to identify, can block that IP.
+3. DDoS signature: **hundreds / thousands of distinct source‑IPs making large volumes of requests**. Each individual IP may have moderate request‑rate; combined total traffic overwhelms service. Harder to filter via simple IP block rules.
+4. Repetitive request patterns: many requests hitting same URI path.
+5. Possible malformed User‑Agent strings, repeated identical request headers from bot‑clients.
+6. Increasing HTTP response error codes (`503 Service Unavailable`, `504 Gateway Timeout`) as web‑server becomes overloaded.
+
+Lab workflow:
+1. Open provided web access log on lab VM.
+2. Use CLI tools (`grep`, `sort`, `uniq -c`) to aggregate source‑IP request‑counts.
+3. Distinguish between single‑IP DoS pattern and multi‑IP botnet DDoS pattern.
+4. Observe rising error‑code counts signalling service degradation.
+- Answer log‑analysis lab‑questions; mark task finished.
+
+### Task 5 — Leveraging SIEMs
+SIEM systems are well‑suited for DDoS alerting by aggregating and time‑series‑analysing web‑access‑log data.
+
+SIEM detection approaches for web DDoS:
+1. **Threshold‑based rules**: Alert when total requests‑per‑minute exceed defined baseline threshold.
+2. **Anomaly / Baseline comparison**: Compare current traffic volume against historical normal traffic patterns; alert on large‑percentage upward deviation.
+3. **Aggregation queries**: Count requests grouped by source‑IP, URI, User‑Agent. Detect outliers (single‑IP excessive requests for DoS; huge unique‑IP count for DDoS).
+
+> SIEM limitation: For large‑scale DDoS events, log ingestion pipeline itself can become overwhelmed by flood of log entries before alerts fire.
+
+Lab workflow:
+- Work with simulated SIEM‑style aggregated log datasets, build threshold‑based queries to detect DoS / DDoS patterns.
+- Answer SIEM‑based task‑questions; mark task done.
+
+### Task 6 — Defense (Mitigation Strategies)
+Multi‑layered defence‑in‑depth for web DDoS threats:
+
+1. **CDN / Cloud DDoS‑protection service (Cloudflare, AWS Shield, Azure DDoS Protection)**
+    - Absorb huge flood‑traffic at global edge‑network before traffic ever reaches your origin web‑server. Best‑practice for public‑facing web assets.
+
+2. **WAF (Web‑Application Firewall)**
+    - Rate‑limiting: restrict maximum requests‑per‑IP per time‑window. Useful against DoS; partial help for DDoS botnets.
+    - Detect & block known‑bot signatures, malformed User‑Agents, suspicious request patterns.
+
+3. **On‑prem network‑appliances**: Specialised physical DDoS‑mitigation hardware for on‑prem infrastructure.
+
+4. **Infrastructure scaling**: Scale‑up server capacity to absorb traffic spikes; expensive and not effective against very‑large botnet‑scale DDoS.
+
+5. **Operational response playbook**: Pre‑written DDoS incident‑response runbook for SOC team. Contains contact‑info for cloud‑DDoS‑provider, steps for traffic‑filtering, stakeholder‑communication templates.
+
+> Important note: For large‑volumetric DDoS, on‑prem servers and firewalls are often completely overwhelmed. Cloud‑edge CDN‑based mitigation is industry‑standard modern solution.
+- Answer mitigation‑strategy questions; mark task complete.
+
+### Task 7 — Conclusion
+- Recap:
+  - DoS = single‑source flood; DDoS = distributed multi‑source botnet flood. Three attack categories: volumetric, protocol, application‑layer HTTP flood.
+  - DDoS motives include extortion, revenge, sabotage, hacktivism and distraction for other attacks.
+  - Log‑based detection: sharp traffic spikes; single‑IP high‑volume = DoS; many unique‑IPs high aggregate volume = DDoS; rising 5xx error codes.
+  - SIEM uses threshold rules and baseline‑anomaly detection for alerting.
+  - Mitigation priority: cloud‑CDN / DDoS‑protection edge services, paired with WAF rate‑limiting, scaling, and documented incident‑response playbooks.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- **DoS**: single attacking IP; easy to identify and block. **DDoS**: thousands of distributed botnet IPs, much harder to mitigate.
+- Three DDoS categories: volumetric (bandwidth flood), protocol‑level (handshake abuse), application‑layer HTTP‑flood (web‑targeted; this room focus).
+- Attack motive includes distraction: DDoS may be a smokescreen while threat‑actor performs data‑breach activity. Do not treat every DDoS incident as “just availability issue”.
+- Web‑log DDoS indicators: sudden request‑volume spike, high request count from one/many IPs, repeated URIs, growing 503/504 error responses as service degrades.
+- SIEM detects DDoS via threshold‑rules and baseline‑anomaly detection; risk that DDoS flood can overwhelm SIEM log‑ingestion.
+- Modern web DDoS best‑practice mitigation: Cloud‑CDN edge‑based DDoS‑absorption is primary defence, complemented with WAF rate‑limits, scaling and pre‑written incident‑response playbooks.
+
+## Challenges & Observations
+> - Application‑layer DDoS uses legitimate‑looking HTTP requests, so you cannot simply block “bad‑looking packets”.
+> - DDoS can act as distraction; SOC must check for other concurrent suspicious activity, not only focus on outage.
+> - On‑prem hardware quickly saturates during large volumetric DDoS; cloud‑edge CDN services are required for public‑facing sites.
+> - DoS is trivial to stop by IP block, but DDoS botnet uses thousands of unique IPs; IP‑blocklists are ineffective against full‑scale DDoS.
+
+## Useful Notes
+> DoS vs DDoS quick‑reference
+| Attribute | DoS | DDoS |
+|---|---|---|
+| Attack sources | Single IP | Many distributed botnet IP addresses |
+| Mitigation | Block source IP | Require edge‑absorption (CDN / DDoS‑cloud service) |
+| Log signature | One IP with massive request count | Thousands IPs with moderate per‑IP request count, huge total volume |
+
+> Common DDoS‑related HTTP error codes
+- `503 Service Unavailable`
+- `504 Gateway Timeout`
+
+## Personal Takeaways
+> DDoS incidents are not only an availability problem. As SOC analyst you need to watch for whether the DDoS is being used as a distraction for other compromise activity. Differentiating single‑source DoS from distributed botnet DDoS changes your whole mitigation approach; cloud‑edge CDN/DDoS protection is the primary modern safeguard for public web assets.
