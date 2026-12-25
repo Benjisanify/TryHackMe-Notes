@@ -1,0 +1,133 @@
+# TryHackMe: Detecting Web Attacks
+> Room URL: https://tryhackme.com/room/detectingwebattacks
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / Web‑Attack‑Detection / Log‑Analysis / PCAP‑Forensics / SOC‑L1‑Prep
+
+## Room Goal
+Learn to detect common web‑attacks from a blue‑team perspective. Differentiate **client‑side vs server‑side web‑attacks**, practice log‑based detection with Apache access logs, perform network‑traffic analysis using PCAP files in Wireshark, understand WAF detection capabilities and limitations. Deploy lab VM containing `access.log` and `traffic.pcap` artifacts for hands‑on threat‑hunting exercises.
+
+## Prerequisites
+- Completed **OWASP Top 10**, **Intro to Log Analysis**, **Wireshark: The Basics**, **Web Security Essentials**
+- Understand common web‑vulnerability concepts
+- Deploy lab VM; investigation files located on Desktop:
+  - `access.log`: Apache web‑server access log
+  - `traffic.pcap`: corresponding full‑packet capture
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Web‑attacks are very common initial access vectors for threat actors. This room teaches detection workflows using log files and packet captures.
+- Learning Objectives:
+  - Distinguish client‑side and server‑side web‑attack types
+  - Understand benefits & limitations of log‑based threat detection
+  - Perform network‑traffic‑based detection from PCAP evidence
+  - Review WAF functionality and real‑world limitations
+  - Complete hands‑on lab detecting directory‑fuzzing, brute‑force, SQL‑injection attacks
+- Start deployable lab VM; mark task finished.
+
+### Task 2 — Client‑Side Attacks
+**Client‑side attacks**: Exploit the end‑user’s browser / end‑user behaviour, target the victim client, not the backend web‑server directly.
+1. **XSS (Cross‑Site Scripting)**: Most common client‑side attack. Inject malicious JavaScript which executes inside victim’s browser. Sub‑types: Stored, Reflected, DOM‑XSS.
+2. **CSRF (Cross‑Site‑Request‑Forgery)**: Triggers unintended actions in authenticated victim’s browser without stealing session cookie directly.
+
+> Important distinction: Impact lives in the victim browser. Web‑server logs may only show benign‑looking requests; malicious payload executes on client side, not on server. Log‑only detection can be difficult for some client‑side variants.
+- Answer knowledge‑check questions about client‑side attack class and XSS; mark task done.
+
+### Task 3 — Server‑Side Attacks
+**Server‑side attacks**: Target the backend web‑server / web‑application itself. Malicious payloads are processed and executed *on the server*. Common examples:
+1. **Directory Fuzzing**: Automated tooling (FFUF, gobuster) brute‑forces URIs to discover hidden directories/pages. Log pattern: many requests, mix of `404 Not Found` and occasional `200 OK` for valid paths.
+2. **Login Brute‑Force**: Repeated `POST` requests to login endpoints (`login.php`), cycling credential combinations. Pattern: many POSTs to same resource, lots of `302` / login‑failure status codes.
+3. **SQL Injection (SQLi)**: Inject SQL syntax inside request parameters; backend database executes attacker‑supplied queries. URL‑encoded payloads visible inside request URI / POST body in web‑server logs.
+
+> Key advantage for defenders: Server‑side attack payloads are often fully visible within Apache/Nginx access logs, giving good detection opportunities.
+- Complete server‑side attack knowledge‑check; mark task complete.
+
+### Task 4 — Log‑Based Detection
+Apache access‑log typical fields:
+1. Client source‑IP
+2. Request timestamp
+3. HTTP method + requested URI
+4. HTTP response status‑code
+5. Response object size
+6. Referer header
+7. User‑Agent string (can reveal attack tools like FFUF, sqlmap)
+
+**Lab workflow (VM Desktop → `access.log`)**:
+1. Inspect log with `cat access.log`, `grep` for patterns.
+2. **Directory fuzzing**: Observe repeated requests, attacker User‑Agent `FFUF v2.1.0`. Many `404`, mixed `200 OK` responses.
+3. **Login brute‑force**: Identify repeated POST requests against `login.php`.
+4. **SQL Injection**: Locate requests to `changeusername.php`. Extract URL‑encoded query parameter value, URL‑decode payload to reveal raw SQLi injection string `%' OR '1'='1`.
+
+> Log‑based detection benefits: lightweight, low storage overhead, easy to ingest into SIEM.
+> Log‑based limitations: Some payloads obfuscated; client‑side attacks may leave minimal log evidence; logs do **not show full network conversation context like a PCAP**.
+- Answer lab questions derived from `access.log` artifacts; mark task finished.
+
+### Task 5 — Network‑Based Detection (PCAP / Wireshark)
+Full‑packet capture (`traffic.pcap`) gives complete view of HTTP request AND response payloads, which logs often do **not fully record**.
+
+**Lab workflow**:
+1. Open `traffic.pcap` in Wireshark.
+2. Apply display filter: `http.request.method == "POST"` to isolate form‑submission traffic.
+3. Inspect brute‑force POST streams, locate the successful login request and extract cracked password (`astrongpassword123`).
+4. Follow TCP stream for the SQL‑injection request‑response conversation, observe database dump and retrieve attacker‑obtained flag `THM{dumped_the_db}`.
+
+> Key difference: Logs record *what was requested*. PCAP captures **both request AND full server‑response content**, so you can see *what data the attacker retrieved*.
+- Answer PCAP‑analysis lab‑questions; mark task done.
+
+### Task 6 — WAF Detection & Limitations
+Web‑Application Firewalls inspect incoming HTTP requests for malicious patterns before traffic reaches web‑application.
+- Detection techniques: signature‑based, heuristic‑based, behavioural‑anomaly.
+- **WAF limitations**:
+  1. Can be bypassed via obfuscated / encoded payloads.
+  2. Cannot detect malicious business‑logic abuse (e.g over‑privileged legitimate user misusing functionality).
+  3. Zero‑day custom‑payloads with no existing signature may pass through.
+  4. Does **not protect against vulnerabilities in backend infrastructure (database, OS)**.
+
+> WAF is one layer of defence‑in‑depth; not a complete silver‑bullet web‑security solution.
+- Complete WAF concept questions; mark task complete.
+
+### Task 7 — Conclusion
+- Recap:
+  - Client‑side attacks (XSS / CSRF) target end‑user browser; detection can be harder from server‑side logs.
+  - Server‑side attacks (fuzzing, brute‑force, SQLi) target backend web‑app; payloads often visible inside web‑access‑logs.
+  - Log‑based detection: lightweight, but incomplete visibility.
+  - PCAP / network‑based detection: full request‑and‑response visibility, higher storage overhead.
+  - WAF adds protection but contains well‑known bypass limitations; defence‑in‑depth required.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- **Client‑side attacks**: Target victim browser (XSS, CSRF). Malicious code executes client‑side; web‑server logs may show only normal‑looking requests, making log‑only detection challenging.
+- **Server‑side attacks**: Target backend web‑application (directory fuzzing, login brute‑force, SQLi). Attacker payloads often logged inside access‑logs.
+- Apache access‑log fields include source‑IP, timestamp, HTTP verb, URI, status‑code, size, referer, User‑Agent. Attack‑tool User‑Agents (FFUF, sqlmap) are useful hunting indicators.
+- Log‑based detection pros: low resource cost, SIEM‑friendly. Cons: missing full server‑response data, poor visibility for some client‑side threats.
+- PCAP/network‑traffic analysis advantage: captures **both request AND full server‑response payload**, so you can see what data attackers successfully exfiltrated.
+- WAF is a defensive layer only; limitations include payload obfuscation bypass, cannot detect business‑logic abuse or zero‑day without signatures. Must use defence‑in‑depth.
+- Lab practical workflow: inspect Apache log for attack signatures → open corresponding PCAP in Wireshark to view full attack impact and stolen artifacts.
+
+## Challenges & Observations
+> - Server‑side logs show what the attacker *sent*, but not what the server *sent back*. Only PCAP reveals exfiltrated data from SQLi.
+> - Client‑side XSS may leave almost no malicious trace in web‑server logs; you cannot rely purely on access‑logs for full visibility.
+> - Attackers can spoof User‑Agent headers, so UA strings are an indicator, not absolute proof of an attack.
+> - WAF can be bypassed with encoding/obfuscation; never treat WAF as your single web‑security control.
+
+## Useful Notes
+> Lab files location (VM Desktop)
+- Apache log: `access.log`
+- Packet capture: `traffic.pcap`
+
+> Wireshark handy filter for web form analysis
+```
+http.request.method == "POST"
+```
+
+> Attack pattern quick reference
+| Attack Type | Observable Signatures |
+|---|---|
+| Directory Fuzzing | Many requests, high volume 404 responses, tool User‑Agent |
+| Login Brute‑Force | Repeated POST to login resource, many failure status codes |
+| SQL Injection | SQL special‑characters inside URL / POST‑parameters |
+| XSS (Client‑Side) | Script tags inside request, but payload executes on victim browser |
+
+## Personal Takeaways
+> As SOC‑analyst investigating web‑incidents you will combine multiple data‑sources. Logs give you fast high‑level triage, but PCAP evidence is required if you need to understand what data the attacker actually managed to retrieve. Also important to understand that WAF is only one defensive layer and has real‑world limitations.
