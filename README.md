@@ -46,3 +46,4 @@ A collection of notes from completed tryhackme rooms
 | Detecting Web Attacks | [Room](https://tryhackme.com/room/detectingwebattacks) | [Notes](./rooms/Blue_Team/detecting‑web‑attacks.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Web‑Attack‑Detection‑Log‑PCAP‑Analysis |
 | Detecting Web Shells | [Room](https://tryhackme.com/room/detectingwebshells) | [Notes](./rooms/Blue_Team/detecting‑web‑shells.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / Web‑Shell‑Detection‑IR‑Log‑Filesystem‑Analysis |
 | Detecting Web DDoS | [Room](https://tryhackme.com/room/detectingwebddos) | [Notes](./rooms/Blue_Team/detecting‑web‑ddos.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / DDoS‑Detection‑Defense‑SIEM‑Log‑Analysis |
+| Zeek Exercises | [Room](https://tryhackme.com/room/zeekbroexercises) | [Notes](./rooms/Blue_Team/zeek‑exercises.md) | ✅ | 2026‑12‑24 | Medium | Blue Team / Zeek‑Bro‑NSM‑PCAP‑Threat‑Hunting |
