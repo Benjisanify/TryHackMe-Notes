@@ -1,0 +1,147 @@
+# TryHackMe: Data Exfiltration Detection
+> Room URL: https://tryhackme.com/room/dataexfildetection
+> Date completed: 2026‑12‑24
+> Difficulty: Medium
+> Category: Blue Team / SOC‑Data‑Exfiltration‑Detection / SIEM‑Log‑Analysis / SAL1 Prep
+
+## Room Goal
+Learn to detect **data exfiltration** (unauthorised sensitive‑data theft), a key final‑stage adversary objective after gaining network access. Cover multiple exfiltration channels: DNS tunneling, FTP, HTTP, ICMP tunneling. Recognise network‑level and endpoint‑level indicators, perform SIEM log correlation to uncover hidden exfiltration activity. Premium lab with deployable VM, pre‑ingested Splunk instance and exercise log datasets.
+
+## Prerequisites
+- Completed Wireshark: The Basics, Network Security Essentials, Splunk: The Basics, Splunk: Exploring SPL
+- Understand network protocols DNS / FTP / HTTP / ICMP, basic Splunk SPL querying
+- Deploy lab VM; Splunk instance available for log investigation
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Introduction
+- Room overview: Data exfiltration is the unauthorised transfer of sensitive data out of a compromised environment. This is often the attacker’s primary mission after establishing access inside the network. SOC analysts must spot exfiltration before critical data is stolen. We examine multiple exfiltration techniques and corresponding detection indicators across network traffic and endpoint telemetry.
+- Learning Objectives:
+  - Understand common real‑world data‑exfiltration techniques
+  - Recognise network‑based signs of exfiltration activity
+  - Identify endpoint‑level exfiltration artifacts
+  - Correlate different log sources in a SIEM to discover hidden exfiltration channels
+- Read intro; mark task finished.
+
+### Task 2 — Lab Connection
+- Start the premium deployable VM, wait for boot‑up. Lab contains pre‑loaded log datasets for Splunk investigation.
+- Access Splunk web‑UI from VM split‑view for all subsequent lab exercises.
+- Mark task complete.
+
+### Task 3 — Data Exfil: Overview, techniques, and Indicators
+Data exfiltration = unauthorised removal of internal sensitive data by threat actors. Attackers choose different transport channels to smuggle data out, many abuse allowed business protocols to evade perimeter security.
+
+#### Common Exfiltration Techniques
+1. **DNS Tunneling**: Encode stolen data inside DNS query / reply payloads; DNS is commonly permitted outbound by firewalls.
+2. **FTP**: Use FTP protocol to upload stolen files out to attacker‑controlled external server (clear‑text by default).
+3. **HTTP / HTTPS Exfiltration**: Encode data inside HTTP POST payloads, custom web‑requests; blends with normal web‑browsing traffic.
+4. **ICMP Tunneling**: Hide data payloads inside ICMP echo‑request / echo‑reply packets (ping tunneling).
+5. Other methods: Email attachments, SMB outbound, covert‑storage, physical media theft.
+
+#### Detection Indicator Categories
+1. **Network‑level Indicators**
+    - Large‑volume / unusual‑size outbound flows to unknown external IP addresses
+    - Beacon‑like periodic outbound connections to suspicious destinations
+    - Anomalous protocol usage: oversized DNS queries, oversized ICMP payloads
+    - Unusual client‑server pairs (internal host talking to known‑malicious external infrastructure)
+2. **Endpoint‑level Indicators**
+    - Unusual file‑read / file‑copy activity on sensitive document stores
+    - New unknown process initiating large outbound network transfers
+    - Creation of compressed archive ZIP/RAR files containing sensitive documents
+    - Suspicious command‑line arguments for exfil tools
+
+> Key defence note: Attackers will try to blend malicious exfil inside normal‑looking allowed protocol traffic to avoid triggering simple firewall block‑rules.
+- Complete overview knowledge‑check questions; mark task done.
+
+### Task 4 — Detection: Data Exfil through DNS Tunneling
+**DNS Tunneling Exfiltration**: Binary/text data is encoded into DNS subdomains or TXT‑record payloads. Firewalls almost universally allow outbound DNS UDP 53 traffic.
+
+#### Observable network indicators
+- Abnormally long random‑looking subdomain strings inside DNS queries
+- Unusually large DNS‑packet payload sizes
+- High frequency volume of DNS requests originating from a single internal host
+- Queries pointing to attacker‑owned unusual domain names
+
+#### Lab workflow (Splunk)
+1. In Splunk, filter DNS logs for anomalous query length and high‑query‑rate sources.
+2. Identify compromised internal host performing DNS‑tunnel exfiltration.
+3. Extract IOCs: suspicious queried domains, source internal host IP.
+> Note: Legitimate DNS traffic has short human‑readable domain names; tunneling creates long random‑character‑string queries.
+- Answer DNS‑tunneling lab‑derived questions; mark task complete.
+
+### Task 5 — Detection: Data Exfil through FTP
+**FTP‑based exfiltration**: Attacker uses FTP to upload stolen files to external attacker‑hosted FTP servers. FTP sends credentials and file transfers in clear‑text.
+
+#### Observable indicators
+- Internal host initiating outbound FTP connections to unknown external public FTP servers
+- Multiple file‑upload actions (`STOR` FTP command) observed in FTP logs
+- Large file‑size upload events originating from workstation endpoints that do not normally perform FTP uploads.
+
+#### Lab workflow (Splunk)
+1. Search FTP protocol logs, filter for `STOR` upload commands.
+2. Locate internal source host and external attacker FTP‑server IP.
+3. Observe file‑names and upload sizes from log records.
+- Answer FTP‑exfiltration scenario‑based questions; mark task finished.
+
+### Task 6 — Detection: Data Exfil via HTTP
+**HTTP‑based exfiltration**: Stolen data encoded inside HTTP POST request bodies, custom URI‑parameters. Blends with normal corporate web‑traffic, hard to spot. Can use GET or POST methods.
+
+#### Observable indicators
+- Unusually large HTTP POST payloads originating from standard end‑user workstations
+- POST‑requests sent to rare / unknown external URLs
+- Base64‑encoded / hex‑encoded data visible inside POST payload content
+- Beacon‑pattern repeated POST submissions (chunks of data sent in batches)
+
+#### Lab workflow (Splunk)
+1. Inspect web‑proxy / HTTP logs, filter for large‑size POST events.
+2. Review payload content for base64‑encoded chunks.
+3. Identify internal compromised host and malicious external web destination.
+- Complete HTTP‑exfiltration lab‑questions; mark task done.
+
+### Task 7 — Detection: Data Exfiltration via ICMP
+**ICMP (Ping) Tunneling Exfiltration**: Secret data embedded inside ICMP echo‑request / echo‑reply payload bodies. Many networks permit ICMP ping outbound.
+
+#### Observable indicators
+- ICMP packets with payload size far larger than normal standard ping payload
+- High‑frequency ICMP traffic originating from single internal host
+- Consistent outbound ICMP stream to one specific external IP address
+
+> Normal ping ICMP payload size is small (~56‑64 bytes); tunneling produces oversized payloads.
+
+#### Lab workflow (Splunk / network logs)
+1. Filter ICMP logs for packets with abnormally large data‑payload lengths.
+2. Find source internal host and target external tunneling endpoint IP.
+- Answer ICMP‑tunnel exfiltration lab‑questions; mark task complete.
+
+### Task 8 — Conclusion
+- Recap: Data exfiltration is the attacker’s objective to steal sensitive information after breach. Common channels: DNS tunneling, FTP uploads, HTTP POST payload exfiltration, ICMP ping tunneling. Detection requires reviewing **both network‑level and endpoint‑level indicators**. SIEM log‑correlation is essential to find malicious activity hidden inside everyday allowed‑protocol traffic.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- Data exfiltration = unauthorised sensitive‑data theft; a high‑priority incident objective for threat actors post‑compromise.
+- Attackers abuse commonly‑permitted protocols (DNS, FTP, HTTP, ICMP) for covert exfiltration to bypass perimeter controls.
+  1. **DNS Tunneling**: Long random‑string DNS queries, high DNS request volume from one host.
+  2. **FTP Exfiltration**: Outbound `STOR` upload commands to unknown external FTP servers.
+  3. **HTTP Exfiltration**: Large POST payloads, base64‑encoded data inside web‑requests.
+  4. **ICMP Tunneling**: Oversized ICMP ping payloads, repeated high‑rate ICMP streams.
+- Two indicator classes:
+  - Network‑level: anomalous flow‑sizes, abnormal protocol‑payloads, suspicious external destinations, beacon‑style periodic connections.
+  - Endpoint‑level: sensitive‑file access, archive creation, unknown processes spawning outbound transfers.
+- SOC workflow: Correlate multiple log sources in SIEM; normal business traffic uses same protocols, so context and baselining are required to separate legitimate activity from exfiltration.
+
+## Challenges & Observations
+> - Exfiltration uses allowed protocols, simple firewall rules cannot block it; you need log analysis / SIEM detection rules.
+> - Attackers often split large datasets into small chunks (chunked exfiltration) to avoid obvious large‑single‑payload alerts.
+> - Baselining normal organisational outbound traffic patterns is critical for spotting anomalies.
+
+## Useful Notes
+> Exfiltration quick‑reference indicators
+| Technique | Key Observable Indicator |
+|---|---|
+| DNS Tunneling | Extra‑long random DNS query subdomains, high query count from single host |
+| FTP Exfiltration | Outbound FTP `STOR` upload commands to unknown external server |
+| HTTP Exfiltration | Large HTTP POST payloads, base64 payload content |
+| ICMP Tunneling | Oversized ICMP echo payloads, frequent ping streams |
+
+## Personal Takeaways
+> Detecting data exfiltration is a high‑stakes SOC job. Since adversaries abuse protocols the business needs to operate, you cannot just block the whole protocol. You have to look for *anomalies* in the logs, correlate network and endpoint telemetry to catch data theft before information leaves your environment.
