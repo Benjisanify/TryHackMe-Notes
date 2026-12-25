@@ -1,0 +1,147 @@
+# TryHackMe: NetworkMiner
+> Room URL: https://tryhackme.com/room/networkminer
+> Date completed: 2026‑12‑24
+> Difficulty: Easy
+> Category: Blue Team / NTA‑Network‑Forensics‑NetworkMiner / SAL1 Prep
+
+## Room Goal
+Learn **NetworkMiner**, a popular open‑source Network Forensic Analysis Tool (NFAT) by Netresec. Unlike Wireshark which focuses on low‑level packet dissection, NetworkMiner passively parses PCAP/PCAPNG captures and automatically extracts high‑level forensic artifacts: hosts, OS‑fingerprints, reassembled files/images, emails, plain‑text credentials, DNS records and session metadata. Complete hands‑on exercises against multiple lab PCAP files inside a deployable VM.
+
+## Prerequisites
+- Completed Wireshark‑series rooms (The Basics, Packet Operations, Traffic Analysis)
+- Understand PCAP capture file format, basic network forensics concepts
+- Deploy lab VM; exercise PCAP samples located under `Desktop/Exercise Files/`
+
+## Tasks Breakdown (step‑by‑step room workflow)
+
+### Task 1 — Room Introduction
+- Room overview: NetworkMiner is a passive network‑forensics tool for offline PCAP analysis (also supports live sniffing on Windows). It abstracts raw packet‑level complexity and automatically reconstructs high‑value forensic artifacts for SOC / IR analysts. Lab VM includes multiple exercise PCAPs (`mx‑3.pcap`, `mx‑4.pcap`, `mx‑7.pcap`, `mx‑9.pcap` etc).
+- Learning Objectives:
+  - Understand NetworkMiner purpose and use‑cases in network forensics / incident‑response
+  - Navigate main UI tabs: Hosts, Files, Images, Messages, Credentials, Sessions, DNS, Parameters, Keywords, Anomalies
+  - Extract artifacts (OS info, files, images, emails, credentials, DNS) from PCAP files
+  - Understand differences between Free edition vs Professional edition
+  - Complete practical forensic‑analysis exercises with provided capture files
+- Start lab VM, launch NetworkMiner from desktop shortcut; mark task finished.
+
+### Task 2 — NetworkMiner in Forensics
+- NetworkMiner use‑cases for SOC / IR teams:
+  1. Passive asset discovery: Identify hosts, OS‑fingerprinting, open ports, hostnames without sending any network traffic.
+  2. Forensic artifact reconstruction: extract files, images, emails transmitted over clear‑text protocols (HTTP, SMTP, FTP, SMB).
+  3. Credential recovery: harvest plain‑text / hashed credentials from PCAP (FTP, HTTP‑auth, Kerberos, NTLM, IMAP, SMTP).
+  4. Session reconstruction: map TCP/UDP conversations between hosts.
+  5. Anomaly detection: spot suspicious network events from `Anomalies` tab.
+
+> Key distinction vs Wireshark: Wireshark works at raw packet‑byte level; NetworkMiner parses PCAP and aggregates high‑level interpreted artifacts to speed‑up forensics investigations. NetworkMiner is not intended as primary live‑sniffing tool.
+- Read overview knowledge‑check; mark task done.
+
+### Task 3 — What is NetworkMiner?
+- Developed by Netresec; cross‑platform (primary Windows, works also Linux/macOS). Two operating modes:
+  1. **Offline / File‑mode (primary use‑case)**: Load existing `.pcap` / `.pcapng` capture files for forensic analysis.
+  2. **Live Sniffer mode**: Capture traffic from network interface (Windows‑only feature, not main intended workflow).
+
+Key automatic extraction capabilities:
+- Host inventory: IP, MAC, NIC‑vendor, OS fingerprint (using p0f / Satori), TTL, open ports, sent/received packet‑byte counters.
+- Reconstruct files/images from HTTP, FTP, SMB, SMTP, IMAP, POP3.
+- Extract email‑messages (SMTP/POP3/IMAP).
+- Harvest credentials: FTP, HTTP‑auth, NTLM/Kerberos hashes, SMTP/IMAP login data.
+- DNS queries / replies.
+- HTTP GET/POST parameters.
+- Clear‑text keyword extraction.
+- Anomaly detection for suspicious network events.
+
+Lab workflow: Load `mx‑3.pcap`. Right‑click case entry → `Show Metadata` to view capture metadata: filename, start/end timestamp, total frames count, MD5 hash, data‑link‑type.
+- Answer metadata‑derived questions (frame count etc); mark task complete.
+
+### Task 4 — Tool Overview 1
+Main UI tabs (Part 1):
+1. **Hosts Tab**: Core inventory view. List all observed IP/MAC hosts. Expand each host entry to view: NIC vendor, OS guess, TTL, open TCP/UDP ports, sent / received packet‑and‑byte statistics, server‑banner information, MAC‑to‑IP mapping. Detect multiple IPs sharing same physical MAC address.
+2. **Files Tab**: All reassembled files extracted from PCAP (HTTP downloads, FTP transfers, SMB files). Columns: frame‑number, filename, source‑IP:port, destination‑IP:port, protocol, size. Right‑click: open‑file, open‑containing‑folder, copy‑path.
+3. **Images Tab**: Filtered subset of extracted graphical image files from captured traffic. Preview images directly inside NetworkMiner UI.
+
+Lab workflow:
+1. Work with `mx‑3.pcap` in Hosts tab; expand host entries, inspect sent‑packet counts, web‑server banners, shared‑MAC mappings.
+2. Browse Files / Images tabs to view extracted artifacts.
+- Answer host‑inventory‑based questions; mark task finished.
+
+### Task 5 — Tool Overview 2
+Remaining main UI tabs (Part 2):
+1. **Messages Tab**: Reconstructed email / chat messages (SMTP, POP3, IMAP, IRC). Show sender, recipient, frame‑number, timestamp, attachments. Filter to locate password‑reset emails etc.
+2. **Credentials Tab**: Extracted login artifacts: plain‑text passwords, NTLM / Kerberos hashes, FTP credentials, HTTP auth. Copy username‑password pairs for incident‑reporting.
+3. **Sessions Tab**: List all observed TCP/UDP sessions between host pairs, byte‑count statistics for each conversation.
+4. **DNS Tab**: All DNS queries and responses from capture, frame‑number reference.
+5. **Parameters Tab**: HTTP request GET / POST parameters extracted from web‑traffic.
+6. **Keywords Tab**: Search for custom clear‑text strings across entire PCAP payload data. Add keywords, re‑parse case‑files to get matching results.
+7. **Anomalies Tab**: Automatically flag suspicious network events (example: TLS anomalies). Note corresponding frame‑numbers for further investigation in Wireshark.
+
+Lab workflow: Load different exercise PCAP files, navigate each tab, filter and locate artifacts like emails, credentials, DNS records, anomalies.
+- Answer tab‑specific observation‑questions; mark task done.
+
+### Task 6 — Version Differences
+Comparison between **NetworkMiner Free Edition** and **Professional Edition**:
+| Feature | Free Edition | Professional |
+|---|---|---|
+| Offline PCAP parsing | ✅ | ✅ |
+| Live‑sniffing (Windows) | ✅ | ✅ |
+| Extract files / images / messages / credentials | ✅ | ✅ |
+| PCAP‑NG parsing | ❌ | ✅ |
+| MAC‑address correlation / conflict detection (v2.7+) | ✅ | ✅ |
+| Parameters tab extraction | ✅ | ✅ |
+| OSINT hash‑lookup, sample submission | ❌ | ✅ |
+| Packet‑carver advanced‑parsing | ❌ | ✅ |
+
+> Lab VM uses NetworkMiner 2.7.2 Free edition. Free edition cannot open `.pcapng` files; only traditional `.pcap`.
+- Complete version‑difference knowledge‑check; mark task complete.
+
+### Task 7 — Exercises
+Multi‑pcap hands‑on forensic lab, work through several capture files (`mx‑3.pcap`, `mx‑4.pcap`, `mx‑7.pcap`, `mx‑9.pcap`):
+1. `mx‑3.pcap`: Read metadata frame‑count, analyse hosts inventory, MAC‑IP mappings, sent‑packet‑stats, web‑server banners.
+2. `mx‑4.pcap`: Extract credential artifacts, locate usernames from captured traffic.
+3. `mx‑7.pcap`: Extract images, search for specific filenames, inspect image previews.
+4. `mx‑9.pcap`: Examine Messages tab for password‑reset email, Credentials tab for email‑account passwords, DNS tab for DNS‑query frames, Anomalies tab for TLS anomaly frame‑number.
+
+General lab tips:
+- Right‑click case entry → `Show Metadata` for capture‑file metadata.
+- Use built‑in search‑filter boxes on each tab.
+- Right‑click entries to open extracted files directly.
+- Multiple loaded PCAPs get merged together in NetworkMiner case view; remove unneeded cases to avoid cross‑contamination of results.
+- Answer all exercise forensic‑analysis questions derived from the different PCAP artifacts; mark task finished.
+
+### Task 8 — Conclusion
+- Recap: NetworkMiner is a passive network‑forensic tool that automates artifact‑extraction from PCAP captures. Key tabs: Hosts, Files, Images, Messages, Credentials, Sessions, DNS, Parameters, Keywords, Anomalies. Free vs Professional feature differences. Great complementary tool alongside Wireshark for SOC‑IR network‑evidence analysis.
+- Reading‑only conclusion task; mark finished.
+
+## What I Learned
+- NetworkMiner is a **Network Forensic Analysis Tool(NFAT)** by Netresec, focused on offline PCAP forensic analysis, aggregates high‑level artifacts without requiring manual packet‑by‑packet dissection.
+- Primary tabs functions:
+  - Hosts: OS fingerprint, MAC‑IP mappings, port stats, sent/received byte‑packet counters.
+  - Files / Images: Reconstruct and preview files/images reassembled from network streams.
+  - Messages: Recover emails / chat messages.
+  - Credentials: Harvest plain‑text / hashed login artifacts from PCAP.
+  - Sessions / DNS / Parameters: Conversation tracking, DNS logs, HTTP POST/GET parameters.
+  - Keywords: Search arbitrary clear‑text strings across payloads.
+  - Anomalies: Auto‑detect suspicious network events with associated frame‑numbers.
+- Metadata view gives capture‑file metadata: frame‑count, timestamps, file‑hash, link‑layer‑type.
+- Free edition limitation: does **not support pcapng**, only classic pcap format.
+- Workflow: Load pcap → use NetworkMiner to rapidly locate high‑value artifacts; jump to Wireshark for deep low‑level packet inspection when needed.
+
+## Challenges & Observations
+> - NetworkMiner merges multiple loaded PCAPs; always remove unused case‑files otherwise results get mixed together.
+> - Free edition cannot open `.pcapng` files; you must convert to traditional pcap format first.
+> - NetworkMiner gives you frame‑number references; use those frame‑numbers in Wireshark if you need to dive into raw packet details.
+> - Live‑sniffing feature exists but is secondary; offline PCAP forensic analysis is NetworkMiner’s main intended use‑case.
+
+## Useful Notes
+> NetworkMiner quick‑reference
+| Tab | Purpose |
+|---|---|
+| Hosts | Asset inventory, OS fingerprinting, MAC‑IP mapping, traffic counters |
+| Files | Reconstructed files extracted from network streams |
+| Images | Preview graphical artifacts extracted from PCAP |
+| Messages | Reconstructed email / chat messages |
+| Credentials | Recover plain‑text / hashed login credentials |
+| Anomalies | Flag suspicious events, provide corresponding Wireshark frame‑numbers |
+| Show Metadata | Right‑click case entry; get capture‑file metadata (frames count, timestamps, hash) |
+
+## Personal Takeaways
+> NetworkMiner complements Wireshark perfectly in SOC incident‑response forensics. Wireshark for deep packet‑level investigation; NetworkMiner accelerates triage by automatically extracting high‑value artifacts like files, images, emails and credentials so analysts don’t manually dig through thousands of packets.
