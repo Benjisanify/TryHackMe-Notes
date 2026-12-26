@@ -36,3 +36,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Blue | [Room](https://tryhackme.com/room/blue) | [Notes](./030%20Blue.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / CTF‑MS17‑010‑EternalBlue‑Metasploit‑SAM‑Hashdump |
 | Devie | [Room](https://tryhackme.com/room/devie) | [Notes](./031%20Devie.md) | ✅ | 2026‑12‑24 | Medium | Cyber Security 101 / CTF‑Python‑Eval‑Code‑Injection‑Cron‑SUID‑Priv‑Esc |
 | Web Application Basics | [Room](https://tryhackme.com/room/webapplicationbasics) | [Notes](./032%20Web%20Application%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Basics‑URL‑HTTP‑Methods‑Status‑Codes‑Security‑Headers |
+| JavaScript Essentials | [Room](https://tryhackme.com/room/javascriptessentials) | [Notes](./033Javascript%20Essentials.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Security‑JavaScript‑Client‑Side‑Bypass‑Minified‑JS |
