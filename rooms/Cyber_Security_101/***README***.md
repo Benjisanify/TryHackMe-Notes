@@ -29,3 +29,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Hashing Basics | [Room](https://tryhackme.com/room/hashingbasics) | [Notes](./023%20Hashing%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Cryptography‑Hashing‑Password‑Hashes‑Cracking‑File‑Integrity |
 | John the Ripper: The Basics | [Room](https://tryhackme.com/room/johntheripperbasics) | [Notes](./024%20John%20the%20Ripper%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Password‑Cracking‑John‑Ripper‑Hash‑Attacks |
 | Cryptosystem | [Room](https://tryhackme.com/room/hfb1cryptosystem) | [Notes](./025%20Cryptosystem.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Crypto‑Challenge‑Weak‑RSA‑Factorization‑Exploit |
+| Moniker Link (CVE‑2024‑21413) | [Room](https://tryhackme.com/room/monikerlink) | [Notes](./026%20Moniker%20Link.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Vulnerability‑Exploit‑Outlook‑NTLM‑Hash‑Leak‑Responder |
