@@ -39,3 +39,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | JavaScript Essentials | [Room](https://tryhackme.com/room/javascriptessentials) | [Notes](./033Javascript%20Essentials.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Security‑JavaScript‑Client‑Side‑Bypass‑Minified‑JS |
 | SQL Fundamentals | [Room](https://tryhackme.com/room/sqlfundamentals) | [Notes](./034%20SQL%20Fundamentals.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / SQL‑Database‑CRUD‑Queries‑MySQL‑SQLi‑Prep |
 | Burp Suite: The Basics | [Room](https://tryhackme.com/room/burpsuitebasics) | [Notes](./035%20Burp%20Suite:%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Pentest‑Burp‑Proxy‑FoxyProxy‑CA‑Cert‑Site‑Map‑Scoping |
+| Hydra | [Room](https://tryhackme.com/room/hydra) | [Notes](./036%20Hydra.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Password‑Brute‑Force‑Hydra‑SSH‑Web‑POST‑Form‑Rockyou |
