@@ -24,3 +24,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Wireshark The Basics | [Room](https://tryhackme.com/room/wiresharkthebasics) | [Notes](./018%20Wireshark%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Wireshark‑PCAP‑Packet‑Analysis‑Display‑Filters |
 | Tcpdump: The Basics | [Room](https://tryhackme.com/room/tcpdump) | [Notes](./019%20TCPdump%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Tcpdump‑CLI‑Packet‑Capture‑BPF‑Filters‑PCAP‑Analysis |
 | Nmap: The Basics | [Room](https://tryhackme.com/room/nmap) | [Notes](./020%20Nmap%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Nmap‑Host‑Discovery‑Port‑Scan‑Version‑Detection‑Timing‑Output |
+| Cryptography Basics | [Room](https://tryhackme.com/room/cryptographybasics) | [Notes](./021%20Cryptography%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Cryptography‑Basics‑Symmetric‑Asymmetric‑XOR‑Modulo‑Caesar‑Cipher |
