@@ -42,4 +42,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Hydra | [Room](https://tryhackme.com/room/hydra) | [Notes](./036%20Hydra.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Password‑Brute‑Force‑Hydra‑SSH‑Web‑POST‑Form‑Rockyou |
 | Gobuster: The Basics | [Room](https://tryhackme.com/room/gobusterthebasics) | [Notes](./037%20Gobuster:%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Recon‑Gobuster‑Dir‑DNS‑Vhost‑SecLists‑Wordlists |
 | Shells Overview | [Room](https://tryhackme.com/room/shellsoverview) | [Notes](./038%20Shells%20Overview.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Offensive‑Shell‑Reverse‑Bind‑Web‑Shell‑Netcat‑Payloads‑Listeners |
-| SQLMap: The Basics | [Room](https://tryhackme.com/room/sqlmapthebasics) | [Notes](./039%20SQLMap:%20The%20Basics.md) | ✅ | N/A | Easy | Cyber Security 101 / Web‑Security‑SQLi‑SQLMap‑Automated‑SQL‑Injection |
+| SQLMap: The Basics | [Room](https://tryhackme.com/room/sqlmapthebasics) | [Notes](./039%20SQLMap:%20The%20Basics.md) | ✅ | 2026-12-26 | Easy | Cyber Security 101 / Web‑Security‑SQLi‑SQLMap‑Automated‑SQL‑Injection |
