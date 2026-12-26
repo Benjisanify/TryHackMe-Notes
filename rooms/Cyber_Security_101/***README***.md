@@ -23,3 +23,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Networking Secure Protocols | [Room](https://tryhackme.com/room/networkingsecureprotocols) | [Notes](./Networking%20Secure%20Protocols.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑TLS‑SSH‑VPN‑SFTP‑FTPS |
 | Wireshark The Basics | [Room](https://tryhackme.com/room/wiresharkthebasics) | [Notes](./Wireshark%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Wireshark‑PCAP‑Packet‑Analysis‑Display‑Filters |
 | Tcpdump: The Basics | [Room](https://tryhackme.com/room/tcpdump) | [Notes](./TCPdump%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Tcpdump‑CLI‑Packet‑Capture‑BPF‑Filters‑PCAP‑Analysis |
+| Nmap: The Basics | [Room](https://tryhackme.com/room/nmap) | [Notes](./020%20Nmap%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Nmap‑Host‑Discovery‑Port‑Scan‑Version‑Detection‑Timing‑Output |
