@@ -13,3 +13,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Windows Fundamentals 1 | [Room](https://tryhackme.com/room/windowsfundamentals1xbx) | [Notes](./Windows%20Fundamentals%201.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Basics‑GUI‑NTFS‑UAC‑Task‑Manager |
 | Windows Fundamentals 2 | [Room](https://tryhackme.com/room/windowsfundamentals2x0x) | [Notes](./Windows%20Fundamentals%202.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Admin‑Tools‑MSConfig‑UAC‑Registry‑Event‑Viewer |
 | Windows Fundamentals 3 | [Room](https://tryhackme.com/room/windowsfundamentals3xzx) | [Notes](./Windows%20Fundamentals%203.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Security‑Defender‑BitLocker‑VSS |
+| Active Directory Basics | [Room](https://tryhackme.com/room/winadbasics) | [Notes](./Active%20Directory%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Active‑Directory‑Fundamentals‑Domain‑Services |
