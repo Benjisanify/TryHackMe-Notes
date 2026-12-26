@@ -31,3 +31,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Cryptosystem | [Room](https://tryhackme.com/room/hfb1cryptosystem) | [Notes](./025%20Cryptosystem.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Crypto‑Challenge‑Weak‑RSA‑Factorization‑Exploit |
 | Moniker Link (CVE‑2024‑21413) | [Room](https://tryhackme.com/room/monikerlink) | [Notes](./026%20Moniker%20Link.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Vulnerability‑Exploit‑Outlook‑NTLM‑Hash‑Leak‑Responder |
 | Metasploit: Introduction | [Room](https://tryhackme.com/room/metasploitintro) | [Notes](./027%20Metasploit%20Introduction.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Metasploit‑msfconsole‑Exploits‑Payloads‑Sessions |
+| Metasploit: Exploitation | [Room](https://tryhackme.com/room/metasploitexploitation) | [Notes](./028%20Metasploit:%20Exploitation.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Metasploit‑Scanning‑Database‑Msfvenom‑Multi‑Handler |
