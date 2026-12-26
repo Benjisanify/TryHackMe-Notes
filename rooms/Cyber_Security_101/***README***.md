@@ -41,3 +41,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Burp Suite: The Basics | [Room](https://tryhackme.com/room/burpsuitebasics) | [Notes](./035%20Burp%20Suite:%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Pentest‑Burp‑Proxy‑FoxyProxy‑CA‑Cert‑Site‑Map‑Scoping |
 | Hydra | [Room](https://tryhackme.com/room/hydra) | [Notes](./036%20Hydra.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Password‑Brute‑Force‑Hydra‑SSH‑Web‑POST‑Form‑Rockyou |
 | Gobuster: The Basics | [Room](https://tryhackme.com/room/gobusterthebasics) | [Notes](./037%20Gobuster:%20The%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Web‑Recon‑Gobuster‑Dir‑DNS‑Vhost‑SecLists‑Wordlists |
+| Shells Overview | [Room](https://tryhackme.com/room/shellsoverview) | [Notes](./038%20Shells%20Overview.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Offensive‑Shell‑Reverse‑Bind‑Web‑Shell‑Netcat‑Payloads‑Listeners |
