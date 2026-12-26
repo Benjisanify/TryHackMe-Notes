@@ -12,3 +12,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Linux Fundamentals Part 3 | [Room](https://tryhackme.com/room/linuxfundamentalspart3) | [Notes](./Linux%20Fundamentals%20Part%203.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Linux‑CLI‑Editors‑Processes‑Cron‑Packages‑Logs |
 | Windows Fundamentals 1 | [Room](https://tryhackme.com/room/windowsfundamentals1xbx) | [Notes](./Windows%20Fundamentals%201.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Basics‑GUI‑NTFS‑UAC‑Task‑Manager |
 | Windows Fundamentals 2 | [Room](https://tryhackme.com/room/windowsfundamentals2x0x) | [Notes](./Windows%20Fundamentals%202.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Admin‑Tools‑MSConfig‑UAC‑Registry‑Event‑Viewer |
+| Windows Fundamentals 3 | [Room](https://tryhackme.com/room/windowsfundamentals3xzx) | [Notes](./Windows%20Fundamentals%203.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Security‑Defender‑BitLocker‑VSS |
