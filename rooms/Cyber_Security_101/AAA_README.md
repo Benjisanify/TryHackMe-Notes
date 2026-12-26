@@ -21,3 +21,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Networking Essentials | [Room](https://tryhackme.com/room/networkingessentials) | [Notes](./Networking%20Essentials.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑DHCP‑ARP‑ICMP‑Routing‑NAT |
 | Networking Core Protocols | [Room](https://tryhackme.com/room/networkingcoreprotocols) | [Notes](./Networking%20Core%20Protocols.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑DNS‑WHOIS‑HTTP‑FTP‑Email‑Protocols |
 | Networking Secure Protocols | [Room](https://tryhackme.com/room/networkingsecureprotocols) | [Notes](./Networking%20Secure%20Protocols.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑TLS‑SSH‑VPN‑SFTP‑FTPS |
+| Wireshark: The Basics | [Room](https://tryhackme.com/room/wiresharkthebasics) | [Notes](./Wireshark:%20The%20asics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Wireshark‑PCAP‑Packet‑Analysis‑Display‑Filters |
