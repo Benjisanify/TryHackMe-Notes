@@ -33,3 +33,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Metasploit: Introduction | [Room](https://tryhackme.com/room/metasploitintro) | [Notes](./027%20Metasploit:%20Introduction.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Metasploit‑msfconsole‑Exploits‑Payloads‑Sessions |
 | Metasploit: Exploitation | [Room](https://tryhackme.com/room/metasploitexploitation) | [Notes](./028%20Metasploit:%20Exploitation.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Metasploit‑Scanning‑Database‑Msfvenom‑Multi‑Handler |
 | Metasploit: Meterpreter | [Room](https://tryhackme.com/room/meterpreter) | [Notes](./029%20Metasploit:%20Meterpreter.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Metasploit‑Meterpreter‑Post‑Exploitation‑In‑Memory‑Payload |
+| Blue | [Room](https://tryhackme.com/room/blue) | [Notes](./030%20Blue.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / CTF‑MS17‑010‑EternalBlue‑Metasploit‑SAM‑Hashdump |
