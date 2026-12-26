@@ -15,3 +15,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Windows Fundamentals 3 | [Room](https://tryhackme.com/room/windowsfundamentals3xzx) | [Notes](./Windows%20Fundamentals%203.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑Security‑Defender‑BitLocker‑VSS |
 | Active Directory Basics | [Room](https://tryhackme.com/room/winadbasics) | [Notes](./Active%20Directory%20Basics.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Active‑Directory‑Fundamentals‑Domain‑Services |
 | Windows Command Line | [Room](https://tryhackme.com/room/windowscommandline) | [Notes](./Windows%20Command%20Line.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑CMD‑Command‑Prompt‑CLI |
+| Windows PowerShell | [Room](https://tryhackme.com/room/windowspowershell) | [Notes](./Windows%20PowerShell.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑PowerShell‑Basics‑Scripting |
