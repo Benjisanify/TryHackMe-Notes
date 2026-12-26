@@ -4,5 +4,5 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 ## Completed Rooms
 | Room Name | Link | Notes | Completed | Date | Difficulty | Category |
 |---|---|---|---|---|---|---|
-| Defensive Security Intro | [Room](https://tryhackme.com/room/defensivesecurityintro) | [Notes](./Cyber_Security_101/defensive‑security‑intro.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Defensive‑Security‑Fundamentals‑SOC‑DFIR‑Malware‑Analysis |
-| Offensive Security Intro | [Room](https://tryhackme.com/room/offensivesecurityintro) | [Notes](./Cyber_Security_101/offensive-security-intro.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Offensive‑Security‑Intro‑Dirb‑Web‑Enumeration |
+| Defensive Security Intro | [Room](https://tryhackme.com/room/defensivesecurityintro) | [Notes](./Defensive%20Security%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Defensive‑Security‑Fundamentals‑SOC‑DFIR‑Malware‑Analysis |
+| Offensive Security Intro | [Room](https://tryhackme.com/room/offensivesecurityintro) | [Notes](./rooms/Cyber_Security_101/Offensive%20Security%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Offensive‑Security‑Intro‑Dirb‑Web‑Enumeration |
