@@ -1,6 +1,6 @@
 # TryHackMe: SQLMap: The Basics
 > Room URL: https://tryhackme.com/room/sqlmapthebasics
-> Date completed: N/A (In‑Progress / Not Completed)
+> Date completed: 2026-12-26
 > Difficulty: Easy
 > Category: Cyber Security 101 / Web‑Security‑SQLi‑SQLMap‑Automated‑SQL‑Injection
 
