@@ -19,3 +19,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Linux Shells | [Room](https://tryhackme.com/room/linuxshells) | [Notes](./Linux%20Shells.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Linux‑Shell‑Types‑Bash‑Scripting |
 | Networking Concepts | [Room](https://tryhackme.com/room/networkingconcepts) | [Notes](./Networking%20Concepts.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑OSI‑TCPIP‑IP‑Subnet‑Telnet |
 | Networking Essentials | [Room](https://tryhackme.com/room/networkingessentials) | [Notes](./Networking%20Essentials.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑DHCP‑ARP‑ICMP‑Routing‑NAT |
+| Networking Core Protocols | [Room](https://tryhackme.com/room/networkingcoreprotocols) | [Notes](./Networking%20Core%20Protocols.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑DNS‑WHOIS‑HTTP‑FTP‑Email‑Protocols |
