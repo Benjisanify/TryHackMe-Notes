@@ -17,3 +17,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Windows Command Line | [Room](https://tryhackme.com/room/windowscommandline) | [Notes](./Windows%20Command%20Line.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑CMD‑Command‑Prompt‑CLI |
 | Windows PowerShell | [Room](https://tryhackme.com/room/windowspowershell) | [Notes](./Windows%20PowerShell.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Windows‑PowerShell‑Basics‑Scripting |
 | Linux Shells | [Room](https://tryhackme.com/room/linuxshells) | [Notes](./Linux%20Shells.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Linux‑Shell‑Types‑Bash‑Scripting |
+| Networking Concepts | [Room](https://tryhackme.com/room/networkingconcepts) | [Notes](./Networking%20Concepts.md) | ✅ | 2026‑12‑24 | Easy | Cyber Security 101 / Networking‑OSI‑TCPIP‑IP‑Subnet‑Telnet |
