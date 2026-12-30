@@ -53,3 +53,5 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Vulnerability Scanner Overview | [Room](https://tryhackme.com/room/vulnerabilityscanneroverview) | [Notes](./047%20Vulnerability%20Scanner%20Overview.md) | ✅ | 2026‑12‑29 | Easy | Cyber Security 101 / Vulnerability‑Management‑Scanning‑CVE‑CVSS‑OpenVAS‑GVM |
 | CyberChef: The Basics | [Room](https://tryhackme.com/room/cyberchefbasics) | [Notes](./048%20CyberChef:%20The%20Basics.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - general-tools / CyberChef‑Encoding‑Decoding‑Extractors‑Recipes‑Base64‑URL‑Encode‑Unix‑Timestamp |
 | CAPA: The Basics | [Room](https://tryhackme.com/room/capabasics) | [Notes](./049%20CAPA:%20The%20Basics.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / CAPA‑Static‑Analysis‑ATT&CK‑MAEC‑MBC‑Rules‑Namespaces |
+| REMnux: Getting Started | [Room](https://tryhackme.com/room/remnuxgettingstarted) | [Notes](./050%20REMnux:%20Getting%20Started.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / REMnux‑Malware‑Analysis‑oledump‑INetSim‑Volatility‑Evidence‑Preprocessing |
+
