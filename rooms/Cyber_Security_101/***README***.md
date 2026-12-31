@@ -55,4 +55,5 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | CAPA: The Basics | [Room](https://tryhackme.com/room/capabasics) | [Notes](./049%20CAPA:%20The%20Basics.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / CAPA‑Static‑Analysis‑ATT&CK‑MAEC‑MBC‑Rules‑Namespaces |
 | REMnux: Getting Started | [Room](https://tryhackme.com/room/remnuxgettingstarted) | [Notes](./050%20REMnux:%20Getting%20Started.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / REMnux‑Malware‑Analysis‑oledump‑INetSim‑Volatility‑Evidence‑Preprocessing |
 | FlareVM: Arsenal of Tools | [Room](https://tryhackme.com/room/flarevmarsenaloftools) | [Notes](./051%20FlareVM:%20Arsenal%20of%20Tools.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / FlareVM‑PEStudio‑CFF‑Explorer‑Process‑Explorer‑Procmon‑Wireshark‑FLOSS |
+| Security Principles | [Room](https://tryhackme.com/room/securityprinciples) | [Notes](./052%20Security%20Principles.md) | ✅ | 2026‑12‑31 | Easy | Cyber Security 101 - security-principles / CIA‑DAD‑Parkerian‑Hexad‑Security‑Models‑ISO‑19249‑Zero‑Trust |
 
