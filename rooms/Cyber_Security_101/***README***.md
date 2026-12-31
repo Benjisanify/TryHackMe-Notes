@@ -57,4 +57,5 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | FlareVM: Arsenal of Tools | [Room](https://tryhackme.com/room/flarevmarsenaloftools) | [Notes](./051%20FlareVM:%20Arsenal%20of%20Tools.md) | ✅ | 2026‑12‑30 | Easy | Cyber Security 101 - defensive-tooling / FlareVM‑PEStudio‑CFF‑Explorer‑Process‑Explorer‑Procmon‑Wireshark‑FLOSS |
 | Security Principles | [Room](https://tryhackme.com/room/securityprinciples) | [Notes](./052%20Security%20Principles.md) | ✅ | 2026‑12‑31 | Easy | Cyber Security 101 - security-principles / CIA‑DAD‑Parkerian‑Hexad‑Security‑Models‑ISO‑19249‑Zero‑Trust |
 | Careers in Cyber | [Room](https://tryhackme.com/room/careersincyber) | [Notes](./053%20Careers%20in%20Cyber.md) | ✅ | 2026‑12‑31 | Easy | Career Guidance - careers-in-cyber / Roles‑Learning‑Paths‑Blue‑Team‑Red‑Team |
+| Training Impact on Teams | [Room](https://tryhackme.com/room/training) | [Notes](./054%20Training%20Impact%20on%20Teams.md) | ✅ | 2026‑12‑31 | Easy | Cyber Security 101 - training / Training‑ROI‑Content‑Studio‑SSO‑APIs‑Vendor‑Selection |
 
