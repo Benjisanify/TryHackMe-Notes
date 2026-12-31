@@ -26,17 +26,11 @@ A management‑side room rather than a technical one: it argues why an organisat
   - **Morale and teamwork** — CTFs build the kind of relationships that matter when an incident is live.
 - Read the task and answer the single question (see values below); mark completed.
 
-> Knowledge‑check values:
-> 1. Most efficient way to ramp up a junior hire's skills → `Training`
-
 ### Task 2 — Cyber Security Training for Large Organisations
 - Small teams: **off‑the‑shelf** training is the logical default — cheap, immediate, no design work.
 - Larger teams (typically beyond ~**20 employees**) or teams with very specific requirements: **customise** existing content. TryHackMe provides this via **Content Studio**, which lets an organisation modify or build modules around its own priorities — customisation is what makes the training actually relevant.
 - Enterprise expectations go beyond content: large corporations want the platform **integrated into the existing software landscape**, which in practice means **SSO** (single sign‑on, so no second login) and **well‑documented APIs** (so training data flows into HR/LMS/reporting systems).
 - Read and answer the single question; mark completed.
-
-> Knowledge‑check values:
-> 1. Dashboard TryHackMe offers for companies to create customised training paths → `Content Studio`
 
 ### Task 3 — Write a Cyber Security Training Investment Proposal
 This is the only task with real arithmetic, and it's the room's actual transferable skill: converting "training is good" into "training returns X%".
@@ -48,9 +42,9 @@ This is the only task with real arithmetic, and it's the room's actual transfera
 - ROI = savings ÷ cost = $32,000 ÷ $5,000 = **640%**
 
 **The question scenario** (same 4% and $500, but 20 employees at $50,000)
-- Savings = 20 × 4% × $50,000 = **$40,000**
-- Cost = 20 × $500 = **$10,000**
-- ROI = $40,000 ÷ $10,000 = **400%**
+- Savings = 20 × 4% × $50,000 = *****
+- Cost = 20 × $500 = *****
+- ROI = $40,000 ÷ $10,000 = ****
 
 - Also attached: a downloadable proposal document, *Cost savings by investing in Cyber Security training* — a template for the same argument aimed at whoever holds the budget.
 - Answer both boxes; note the ROI box expects the **%** character.
@@ -122,19 +116,11 @@ Wrap‑up: training is an indispensable ingredient of team performance, lifelong
 | Scenario | Savings | Cost | ROI |
 |---|---|---|---|
 | 10 × $80,000, 4%, $500 | $32,000 | $5,000 | 640% |
-| 20 × $50,000, 4%, $500 | $40,000 | $10,000 | 400% |
+| 20 × $50,000, 4%, $500 | $**,*** | $**,*** | ***% |
 
 **Vendor checklist**: audience → employee background/roles → vendor's comparable experience → content breadth/depth/quality → single platform for learn+practice → cost in context of staff cost.
 
-**Room answers (quick revision)**
-| Question | Value |
-|---|---|
-| Ramp up a junior hire most efficiently | `Training` |
-| Dashboard for customised training paths | `Content Studio` |
-| Savings at 20 employees × $50,000, 4% | `40000` |
-| ROI at $500 per employee | `400%` |
-
-> Note: no flags exist for this room — all four answers are conceptual or arithmetic, and none are completion artefacts.
+> Note: no flags exist for this room — all four answers are conceptual or arithmetic, and none are completion artifacts.
 
 ## Personal Takeaways
 > The useful takeaway isn't the sales pitch, it's the **framing**: security training competes for budget against everything else, so it has to be argued in the CFO's language — savings versus cost, with the assumptions stated out loud. The second takeaway is the skill‑baseline argument. Job titles are not portable between companies, but a documented set of completed paths and demonstrated tasks is, which is exactly what a repo of room notes like this one is: evidence, not a claim. The one thing to be sceptical of is the 4% productivity figure — it's the load‑bearing assumption in every such proposal, and it's the first number a finance team will question.
