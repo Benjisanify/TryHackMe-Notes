@@ -57,6 +57,49 @@ Room 2 of the **OWASP Top 10 (2025)** module, covering the categories that can't
 7. Paste the flag and mark complete.
 - **Why it works:** you never debug the application — you invoke *its own* hidden debug mode, which arrived inside third‑party code nobody vetted. Fix: vendor and review dependencies, strip debug paths, don't return raw exceptions.
 
+#### 🚨Update: The same endpoint, unauthenticated, returns a JSON object built by `debug_info()` containing four fields:
+
+| Field | Notes |
+|---|---|
+| `flag` | Room objective |
+| `admin_token` | Hardcoded, guessable admin credential `<redacted>` |
+| `internal_secret` | Internal key-shaped secret `<redacted>` |
+| `version` | Dependency version string `<redacted>` |
+
+#### A. How to confirm you hit the backdoor
+
+Three signals together distinguish the debug path from normal processing:
+
+1. HTTP 200 with no `status` field in the body — the normal `process` branch was bypassed.
+2. `admin_token` present in the response.
+3. Response built from `debug_info()` rather than `format_output()`.
+
+Common failure mode: a 500 with `'NoneType' object has no attribute 'get'` means the body was empty or `Content-Type: application/json` was missing, so `request.json` evaluated to `None`. Fix the header and resend.
+
+Dead end worth recording: `app.run(debug=True)` in the source looks like a Werkzeug debugger console lead, but the console is not the intended path here — the hardcoded `data == 'debug'` branch is.
+
+#### B. Why it matters
+
+The real impact is not information disclosure — it is authentication bypass. A single unauthenticated request yields an admin token and an internal secret, with zero preconditions. The debug function was never gated behind authentication, a debug flag, or a non-production build check, and the vendored library was trusted purely by virtue of being present on disk.
+
+Three linked failures, not one:
+
+1. **Vendored unvetted dependency** — `sys.path.insert(0, .../lib)` prioritised a local copy over any audited package.
+2. **Hidden debug path in production** — `data == 'debug'` reachable on the default route with no auth.
+3. **Excessive data exposure** — the debug payload returned credentials and secrets alongside routine metadata.
+
+#### C. Remediation
+
+- Remove the debug branch from production builds entirely; gate any such function behind authentication plus an explicit non-production environment check.
+- Pin and review dependencies, and avoid `sys.path` manipulation ahead of installed packages.
+- Keep `app.run(debug=True)` out of production; deploy behind a WSGI server with debug off.
+- Return generic error messages to clients and log details server-side instead.
+- Rotate any credential or secret that passed through a debug payload.
+
+#### Key takeaway
+
+Supply chain risk is not confined to package registries and CI pipelines. A single stale file in a local `lib/` folder, imported because it happens to sit on the search path, was enough to hand out admin credentials over HTTP.
+
 ### Task 4 — Cryptographic Failures (port 5004)
 **Concept:** crypto used wrongly or not at all — weak algorithms (MD5/SHA‑1/ECB), hard‑coded keys, poor key handling, unencrypted data, invalid TLS. Fix: AES‑GCM / ChaCha20‑Poly1305 / TLS 1.3, a real KMS or Vault, rotation, key inventory.
 
