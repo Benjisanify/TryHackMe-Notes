@@ -8,8 +8,8 @@ A collection of notes from completed tryhackme rooms
 | SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./002%20SOC%20Role%20in%20Blue%20Team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
 | Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./003%20Humans%20as%20Attack%20Vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Social‑Engineering |
 | Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./004%20Systems%20as%20Attack%20Vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Vulnerabilities‑Misconfigurations |
-| SOC L1 Alert Triage | [Room](https://tryhackme.com/room/socl1alerttriage) | [Notes](./005%20SOC%20l1%20Alert%20Triage.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Alert‑Triage |
-| SOC L1 Alert Reporting | [Room](https://tryhackme.com/room/socl1alertreporting) | [Notes](./006%20SOC%20l1%20Alert%20Reporting.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Reporting‑Escalation |
+| SOC L1 Alert Triage | [Room](https://tryhackme.com/room/socl1alerttriage) | [Notes](./005%20SOC%20L1%20Alert%20Triage.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Alert‑Triage |
+| SOC L1 Alert Reporting | [Room](https://tryhackme.com/room/socl1alertreporting) | [Notes](./006%20SOC%20L1%20Alert%20Reporting.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Reporting‑Escalation |
 | SOC Workbooks and Lookups | [Room](https://tryhackme.com/room/socworkbookslookups) | [Notes](./007%20SOC%20%20Workbooks%20and%20Lookups.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Workbooks‑Lookups |
 | SOC Metrics and Objectives | [Room](https://tryhackme.com/room/socmetricsobjectives) | [Notes](./008%20SOC%20Metrics%20and%20Objectives.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Metrics‑KPIs |
 | Introduction to EDR | [Room](https://tryhackme.com/room/introductiontoedrs) | [Notes](./introduction‑to‑edr.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / EDR‑Endpoint‑Security |
