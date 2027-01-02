@@ -4,7 +4,6 @@ A collection of notes from completed tryhackme rooms
 ## Completed Rooms
 | Room Name | Link | Notes | Completed | Date | Difficulty | Category |
 |---|---|---|---|---|---|---|
-| Windows Logging for SOC | [Room](https://tryhackme.com/room/windowsloggingforsoc) | [Notes](./windows‑logging‑for‑soc.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC |
 | Junior Security Analyst Intro | [Room](https://tryhackme.com/room/jrsecanalystintrouxo) | [Notes](./001%20Junior%20Security%20Analyst%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC Career |
 | SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./002%20SOC%20Role%20in%20Blue%20Team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
 | Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./003%20Humans%20as%20Attack%20Vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Social‑Engineering |
@@ -48,3 +47,4 @@ A collection of notes from completed tryhackme rooms
 | Detecting Web Shells | [Room](https://tryhackme.com/room/detectingwebshells) | [Notes](./detecting‑web‑shells.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Web‑Shell‑Detection‑IR‑Log‑Filesystem‑Analysis |
 | Detecting Web DDoS | [Room](https://tryhackme.com/room/detectingwebddos) | [Notes](./detecting‑web‑ddos.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / DDoS‑Detection‑Defense‑SIEM‑Log‑Analysis |
 | Zeek Exercises | [Room](https://tryhackme.com/room/zeekbroexercises) | [Notes](./zeek‑exercises.md) | ✅ | 2026‑12‑24 | Medium | SOC Level 1 / Zeek‑Bro‑NSM‑PCAP‑Threat‑Hunting |
+| Windows Logging for SOC | [Room](https://tryhackme.com/room/windowsloggingforsoc) | [Notes](./windows‑logging‑for‑soc.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC |
