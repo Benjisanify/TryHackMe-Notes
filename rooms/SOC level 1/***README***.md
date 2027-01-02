@@ -6,9 +6,9 @@ A collection of notes from completed tryhackme rooms
 |---|---|---|---|---|---|---|
 | Windows Logging for SOC | [Room](https://tryhackme.com/room/windowsloggingforsoc) | [Notes](./windows‑logging‑for‑soc.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC |
 | Junior Security Analyst Intro | [Room](https://tryhackme.com/room/jrsecanalystintrouxo) | [Notes](./001%20Junior%20Security%20Analyst%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC Career |
-| SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./soc‑role‑in‑blue‑team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
-| Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./humans‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Social‑Engineering |
-| Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./systems‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Vulnerabilities‑Misconfigurations |
+| SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./002%20SOC%20Role%20in%20Blue%20Team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
+| Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./003%20Humans%20as%20Attack%20Vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Social‑Engineering |
+| Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./004%20Systems%20as%20Attack%20Vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Vulnerabilities‑Misconfigurations |
 | SOC L1 Alert Triage | [Room](https://tryhackme.com/room/socl1alerttriage) | [Notes](./soc‑l1‑alert‑triage.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Alert‑Triage |
 | SOC L1 Alert Reporting | [Room](https://tryhackme.com/room/socl1alertreporting) | [Notes](./soc‑l1‑alert‑reporting.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Reporting‑Escalation |
 | SOC Workbooks and Lookups | [Room](https://tryhackme.com/room/socworkbookslookups) | [Notes](./soc‑workbooks‑and‑lookups.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / SOC‑Workbooks‑Lookups |
