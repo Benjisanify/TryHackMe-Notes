@@ -5,7 +5,7 @@ A collection of notes from completed tryhackme rooms
 | Room Name | Link | Notes | Completed | Date | Difficulty | Category |
 |---|---|---|---|---|---|---|
 | Windows Logging for SOC | [Room](https://tryhackme.com/room/windowsloggingforsoc) | [Notes](./windows‑logging‑for‑soc.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC |
-| Junior Security Analyst Intro | [Room](https://tryhackme.com/room/jrsecanalystintrouxo) | [Notes](./Junior%20Security%20Analyst%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC Career |
+| Junior Security Analyst Intro | [Room](https://tryhackme.com/room/jrsecanalystintrouxo) | [Notes](./001%20Junior%20Security%20Analyst%20Intro.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC Career |
 | SOC Role in Blue Team | [Room](https://tryhackme.com/room/socroleinblueteam) | [Notes](./soc‑role‑in‑blue‑team.md) | ✅ | 2026‑12‑24 | Easy | Blue Team / SOC‑Career |
 | Humans as Attack Vectors | [Room](https://tryhackme.com/room/humansattackvectors) | [Notes](./humans‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Social‑Engineering |
 | Systems as Attack Vectors | [Room](https://tryhackme.com/room/systemsattackvectors) | [Notes](./systems‑as‑attack‑vectors.md) | ✅ | 2026‑12‑24 | Easy | SOC Level 1 / Vulnerabilities‑Misconfigurations |
