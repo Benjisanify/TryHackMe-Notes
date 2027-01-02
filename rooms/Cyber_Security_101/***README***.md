@@ -60,4 +60,4 @@ A collection of notes from completed Cyber Security 101 tryhackme rooms
 | Training Impact on Teams | [Room](https://tryhackme.com/room/training) | [Notes](./054%20Training%20Impact%20on%20Teams.md) | ✅ | 2026‑12‑31 | Easy | Cyber Security 101 - training / Training‑ROI‑Content‑Studio‑SSO‑APIs‑Vendor‑Selection |
 | OWASP Top 10 2025: IAAA Failures | [Room](https://tryhackme.com/room/owasptopten2025one) | [Notes](./055%20OWASP%20Top%2010%202025:%20IAAA%20Failures.md) | ✅ | 2026‑12‑31 | Easy | OWASP Top 10 2025 - iaaa-failures / A01‑A07‑A09‑IDOR‑Auth‑Logging |
 | OWASP Top 10 2025: Application Design Flaws | [Room](https://tryhackme.com/room/owasptopten2025two) | [Notes](./056%20OWASP%20Top%2010%202025:%20Application%20Design%20Flaws.md) | ✅ | 2026‑12‑31 | Easy | OWASP Top 10 2025 - design-flaws / A02‑A03‑A04‑A06‑Misconfiguration‑SupplyChain‑Crypto‑InsecureDesign |
-
+| OWASP Top 10 2025: Insecure Data Handling | [Room](https://tryhackme.com/room/owasptopten2025three) | [Notes](./057%20OWASP%20Top%2010%202025:%20Insecure%20Data%20Handling.md) | ✅ | 2027‑01‑02 | Easy | OWASP Top 10 2025 - insecure-data-handling / A04‑A05‑A08‑XOR‑SSTI‑Pickle |
